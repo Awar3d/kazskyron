@@ -18,10 +18,71 @@ button{cursor:pointer}
 @media (max-width:980px){.nav{display:none !important}}
 @media (max-width:640px){.wrap{padding:0 20px}.hide-sm{display:none !important}h1{font-size:30px !important}h2{font-size:25px !important}.pad-lg{padding:36px 24px !important}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
+.a-progress{display:none}
+@keyframes a-rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes a-pop{from{opacity:0;transform:translateY(56px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes a-tilt{from{opacity:0;transform:perspective(1400px) rotateY(-18deg) rotateX(8deg) translateY(48px)}to{opacity:1;transform:none}}
+@keyframes a-fade{from{opacity:0}to{opacity:1}}
+@keyframes a-fill{from{transform:scaleX(0)}to{transform:none}}
+@keyframes a-draw{from{stroke-dashoffset:var(--l)}to{stroke-dashoffset:0}}
+@keyframes a-fly{from{opacity:0;transform:translate(-180px,150px) rotate(-16deg) scale(.6)}to{opacity:1;transform:none}}
+@keyframes a-bob{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-10px) rotate(-1.5deg)}70%{transform:translateY(-14px) rotate(1.5deg)}}
+@keyframes a-shadow{0%,100%{transform:scaleX(1)}30%,70%{transform:scaleX(.8)}}
+@keyframes a-prop{from{transform:scaleX(1)}to{transform:scaleX(.4)}}
+@keyframes a-sun{from{transform:translateY(48px)}to{transform:none}}
+@keyframes a-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes a-across{0%{left:0;opacity:0}2%{opacity:1}100%{left:calc(100% - 38px);opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .a-hero>*{animation:a-rise .9s cubic-bezier(.2,.7,.2,1) both}
+  .a-hero>:nth-child(2){animation-delay:.08s}
+  .a-hero>:nth-child(3){animation-delay:.16s}
+  .a-hero>:nth-child(4){animation-delay:.24s}
+  .a-hero>:nth-child(5){animation-delay:.32s}
+  .a-sky{animation:a-pop 1s .1s cubic-bezier(.2,.7,.2,1) both}
+  .a-arcs>path{stroke-dasharray:var(--l);animation:a-draw 1.8s cubic-bezier(.3,.6,.2,1) both}
+  .a-arcs>path:nth-child(1){--l:253;animation-delay:.35s}
+  .a-arcs>path:nth-child(2){--l:410;animation-delay:.45s}
+  .a-arcs>path:nth-child(3){--l:598;animation-delay:.55s}
+  .a-arcs>path:nth-child(4){--l:818;animation-delay:.65s}
+  .a-arcs>path:nth-child(5){--l:1070;animation-delay:.75s}
+  .a-sun{animation:a-sun 1.4s .4s cubic-bezier(.2,.7,.2,1) both}
+  .a-fly{transform-box:fill-box;transform-origin:center;animation:a-fly 1.6s .5s cubic-bezier(.2,.8,.2,1) both}
+  .a-bob{transform-box:fill-box;transform-origin:center;animation:a-bob 5s 2.1s ease-in-out infinite}
+  .a-shadow{transform-box:fill-box;transform-origin:center;animation:a-fade 1s 1.3s both,a-shadow 5s 2.1s ease-in-out infinite}
+  .a-prop{transform-box:fill-box;transform-origin:center;animation:a-prop .08s linear infinite alternate}
+  .a-card-in{animation:a-rise .9s 1.2s cubic-bezier(.2,.7,.2,1) both}
+  .a-lift{transition:translate .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+  .a-lift:hover{translate:0 -6px;box-shadow:0 22px 44px -24px rgba(20,40,90,.4)}
+  .a-lift>div:first-child>svg{transition:translate .6s cubic-bezier(.2,.7,.2,1)}
+  .a-lift:hover>div:first-child>svg{translate:0 -10px}
+  .a-lift:hover .a-p{transform-box:fill-box;transform-origin:center;animation:a-prop .08s linear infinite alternate}
+}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .a-rv,.a-st>*,.a-sv>*{animation:a-rise linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
+    .a-st>:nth-child(2){animation-range:entry 6% cover 30%}
+    .a-st>:nth-child(3){animation-range:entry 12% cover 36%}
+    .a-st>:nth-child(4){animation-range:entry 18% cover 42%}
+    .a-st>:nth-child(5){animation-range:entry 24% cover 48%}
+    .a-pop{animation:a-pop linear both;animation-timeline:view();animation-range:entry 0% cover 32%}
+    .a-tilt{animation:a-tilt linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+    .a-bar{transform-origin:left;animation:a-fill linear both;animation-timeline:view();animation-range:entry 40% cover 50%}
+    .a-sun2{animation:a-sun linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+    .a-progress{display:block}
+    .a-progress-bar{animation:a-grow linear both;animation-timeline:scroll(root)}
+    .a-progress-drone{animation:a-across linear both;animation-timeline:scroll(root)}
+  }
+}
 </style>
 </head>
 <body>
 <div style="min-height:100%;background:#FFFFFF">
+<div class="a-progress" aria-hidden="true" style="position:fixed;left:0;right:0;top:0;height:3px;z-index:50;pointer-events:none">
+  <span class="a-progress-bar" style="position:absolute;inset:0;background:#1F6BFF;transform-origin:left;transform:scaleX(0)"></span>
+  <span class="a-progress-drone" style="position:absolute;top:-3px;left:0;width:38px;height:23px;opacity:0;filter:drop-shadow(0 2px 3px rgba(10,30,80,.25))">
+    <svg viewBox="0 0 220 130" width="38" height="23"><g fill="#8D9AAE" opacity=".7"><ellipse class="a-prop" cx="38" cy="30" rx="34" ry="6"></ellipse><ellipse class="a-prop" cx="182" cy="30" rx="34" ry="6"></ellipse><ellipse class="a-prop" cx="56" cy="72" rx="36" ry="6"></ellipse><ellipse class="a-prop" cx="164" cy="72" rx="36" ry="6"></ellipse></g><g stroke="#2B3038" stroke-width="9" stroke-linecap="round"><line x1="110" y1="60" x2="38" y2="36"></line><line x1="110" y1="60" x2="182" y2="36"></line><line x1="110" y1="66" x2="56" y2="78"></line><line x1="110" y1="66" x2="164" y2="78"></line></g><path d="M80 50 Q110 34 140 50 L144 76 Q110 90 76 76Z" fill="#1F6BFF"></path><circle cx="110" cy="94" r="11" fill="#2B3038"></circle></svg>
+  </span>
+</div>
 
 <!-- Шапка -->
 <header style="border-bottom:1px solid #DCE3EE;background:#FFFFFF">
@@ -51,7 +112,7 @@ button{cursor:pointer}
 <!-- Первый экран -->
 <section id="top" style="padding:72px 0 88px">
   <div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px 56px;align-items:center">
-    <div style="flex:1 1 600px;min-width:0;display:flex;flex-direction:column;gap:26px">
+    <div class="a-hero" style="flex:1 1 600px;min-width:0;display:flex;flex-direction:column;gap:26px">
       <span style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:#E6EEFF;color:#1554D1;font-size:14px;font-weight:700">
         <span style="width:8px;height:8px;border-radius:50%;background:#FFC72C"></span>Набор в группу: <span style="background:#FFF0B8;color:#5A4300;border-radius:5px;padding:0 6px">дата старта</span>
       </span>
@@ -69,24 +130,25 @@ button{cursor:pointer}
         <li style="display:flex;align-items:center;gap:8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F6BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 12l3 3 5-6"></path></svg>С 16 лет</li>
       </ul>
     </div>
-    <div style="flex:1 1 400px;max-width:480px;min-width:0;height:500px;border-radius:28px;background:#1F6BFF;position:relative;overflow:hidden">
+    <div class="a-sky" style="flex:1 1 400px;max-width:480px;min-width:0;height:500px;border-radius:28px;background:#1F6BFF;position:relative;overflow:hidden">
       <svg aria-hidden="true" viewBox="0 0 480 500" preserveAspectRatio="xMidYMax slice" style="position:absolute;inset:0;width:100%;height:100%">
-        <g fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5">
+        <g class="a-arcs" fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5">
           <path d="M160 400a80 80 0 0 1 160 0"></path>
           <path d="M110 400a130 130 0 0 1 260 0"></path>
           <path d="M50 400a190 190 0 0 1 380 0"></path>
           <path d="M-20 400a260 260 0 0 1 520 0"></path>
           <path d="M-100 400a340 340 0 0 1 680 0"></path>
         </g>
-        <path d="M198 400a42 42 0 0 1 84 0z" fill="#FFC72C"></path>
+        <defs><clipPath id="k-hz"><rect x="-200" y="0" width="880" height="400"></rect></clipPath></defs>
+        <g clip-path="url(#k-hz)"><path class="a-sun" d="M198 400a42 42 0 0 1 84 0z" fill="#FFC72C"></path></g>
         <line x1="0" y1="400" x2="480" y2="400" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.5"></line>
         <g stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5">
           <line x1="0" y1="432" x2="480" y2="432"></line>
           <line x1="0" y1="466" x2="480" y2="466"></line>
         </g>
-        <ellipse cx="250" cy="372" rx="70" ry="6" fill="#0B1A36" fill-opacity="0.18"></ellipse>
-        <svg x="120" y="170" width="260" height="154" viewBox="0 0 220 130">
-          <g fill="#FFFFFF" opacity=".5"><ellipse cx="38" cy="30" rx="32" ry="4"></ellipse><ellipse cx="182" cy="30" rx="32" ry="4"></ellipse><ellipse cx="56" cy="72" rx="34" ry="4.5"></ellipse><ellipse cx="164" cy="72" rx="34" ry="4.5"></ellipse></g>
+        <ellipse class="a-shadow" cx="250" cy="372" rx="70" ry="6" fill="#0B1A36" fill-opacity="0.18"></ellipse>
+        <g class="a-fly"><g class="a-bob"><svg x="120" y="170" width="260" height="154" viewBox="0 0 220 130">
+          <g fill="#FFFFFF" opacity=".5"><ellipse class="a-prop" cx="38" cy="30" rx="32" ry="4"></ellipse><ellipse class="a-prop" cx="182" cy="30" rx="32" ry="4"></ellipse><ellipse class="a-prop" cx="56" cy="72" rx="34" ry="4.5"></ellipse><ellipse class="a-prop" cx="164" cy="72" rx="34" ry="4.5"></ellipse></g>
           <g stroke="#2B3038" stroke-width="7" stroke-linecap="round"><line x1="110" y1="60" x2="38" y2="40"></line><line x1="110" y1="60" x2="182" y2="40"></line><line x1="110" y1="66" x2="56" y2="84"></line><line x1="110" y1="66" x2="164" y2="84"></line></g>
           <g fill="#2B3038"><rect x="32" y="31" width="12" height="13" rx="3"></rect><rect x="176" y="31" width="12" height="13" rx="3"></rect><rect x="50" y="73" width="12" height="14" rx="3"></rect><rect x="158" y="73" width="12" height="14" rx="3"></rect></g>
           <path d="M82 52 Q110 38 138 52 L142 74 Q110 86 78 74Z" fill="#E8ECF2"></path>
@@ -95,9 +157,9 @@ button{cursor:pointer}
           <rect x="96" y="63" width="28" height="4" rx="2" fill="#FFC72C"></rect>
           <rect x="103" y="80" width="14" height="6" rx="2" fill="#2B3038"></rect>
           <circle cx="110" cy="93" r="10" fill="#2B3038"></circle><circle cx="110" cy="94" r="5" fill="#15284D"></circle><circle cx="108.2" cy="92.4" r="1.6" fill="#FFFFFF"></circle>
-        </svg>
+        </svg></g></g>
       </svg>
-      <div style="position:absolute;top:24px;left:24px;right:24px;max-width:330px;background:#FFFFFF;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 32px rgba(10,30,80,0.2)">
+      <div class="a-card-in" style="position:absolute;top:24px;left:24px;right:24px;max-width:330px;background:#FFFFFF;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 32px rgba(10,30,80,0.2)">
         <div style="display:flex;flex-wrap:wrap;gap:6px">
           <span style="padding:4px 10px;border-radius:8px;background:#E6EEFF;color:#1554D1;font-size:13px;font-weight:700">БАС · категория 1</span>
           <span style="padding:4px 10px;border-radius:8px;background:#E6EEFF;color:#1554D1;font-size:13px;font-weight:700">с 16 лет</span>
@@ -110,7 +172,7 @@ button{cursor:pointer}
 
 <!-- Цифры -->
 <section aria-label="Курс в цифрах" style="border-top:1px solid #DCE3EE;border-bottom:1px solid #DCE3EE">
-  <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+  <div class="wrap a-st" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
     <div style="padding:32px 20px 32px 0;display:flex;flex-direction:column;gap:8px">
       <span style="font-family:'Unbounded',sans-serif;font-size:34px;font-weight:500;color:#1F6BFF">8</span>
       <span style="font-size:15px;line-height:1.45;color:#4B5565">модулей по приказу № 706</span>
@@ -137,12 +199,12 @@ button{cursor:pointer}
 <!-- Путь к сертификату -->
 <section id="path" style="padding:104px 0">
   <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
-    <div style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+    <div class="a-rv" style="display:flex;flex-direction:column;gap:16px;max-width:760px">
       <span style="font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#1F6BFF">Как проходит обучение</span>
       <h2 style="font-size:38px;line-height:1.18">Четыре шага до сертификата</h2>
       <p style="font-size:17px;line-height:1.6;color:#4B5565">Учитесь из дома: занятия онлайн, в группе с преподавателем.</p>
     </div>
-    <ol style="list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px">
+    <ol class="a-st" style="list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px">
       <li style="padding:28px;border-radius:20px;background:#F1F5FC;display:flex;flex-direction:column;gap:14px">
         <span style="font-family:'Unbounded',sans-serif;font-size:34px;font-weight:500;color:#1F6BFF">01</span>
         <h3 style="font-size:19px;font-weight:700">Заявка</h3>
@@ -170,12 +232,12 @@ button{cursor:pointer}
 <!-- Кому подойдёт -->
 <section style="background:#F1F5FC;padding:96px 0">
   <div class="wrap" style="display:flex;flex-direction:column;gap:40px">
-    <div style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+    <div class="a-rv" style="display:flex;flex-direction:column;gap:16px;max-width:760px">
       <span style="font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#1F6BFF">Для кого</span>
       <h2 style="font-size:38px;line-height:1.18">Кому подойдёт курс</h2>
       <p style="font-size:17px;line-height:1.6;color:#4B5565">Курс даёт теорию, которую нужно знать оператору беспилотника категории 1 в Казахстане.</p>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px">
+    <div class="a-st" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px">
       <div style="background:#FFFFFF;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:14px">
         <span style="width:52px;height:52px;border-radius:14px;background:#E6EEFF;display:flex;align-items:center;justify-content:center;color:#1F6BFF"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7l2-3h4l2 3"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span>
         <h3 style="font-size:19px;font-weight:700">Владельцам дронов</h3>
@@ -198,21 +260,21 @@ button{cursor:pointer}
 <!-- Программа -->
 <section id="program" style="padding:104px 0">
   <div class="wrap" style="display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start">
-    <div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:16px">
+    <div class="a-rv" style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:16px">
       <span style="font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#1F6BFF">Программа курса</span>
       <h2 style="font-size:38px;line-height:1.18">8 модулей, 20 часов</h2>
       <p style="font-size:17px;line-height:1.6;color:#4B5565">Названия и часы модулей совпадают с перечнем дисциплин для категории 1 в приказе № 706.</p>
       <a href="#program" style="align-self:flex-start;margin-top:8px;height:52px;padding:0 22px;box-sizing:border-box;border-radius:14px;border:1px solid #C5D2E6;color:#1A1E25;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px">Вся информация о курсе<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
     </div>
-    <ol style="flex:2 1 600px;min-width:0;list-style:none;padding:0;display:flex;flex-direction:column;gap:10px">
-      <li style="display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;border:1px solid #DCE3EE;border-radius:16px"><span style="flex:none;width:44px;height:44px;border-radius:12px;background:#E6EEFF;color:#1554D1;font-weight:700;display:flex;align-items:center;justify-content:center">1</span><span style="flex:1;font-weight:600;font-size:16px;line-height:1.4">Воздушное право (международное и национальное)</span><span style="flex:none;width:130px;display:flex;align-items:center;gap:10px;font-size:14px;color:#4B5565"><span style="flex:1;height:8px;border-radius:4px;background:#E6EEFF;overflow:hidden"><span style="display:block;width:50%;height:100%;border-radius:4px;background:#1F6BFF"></span></span>2 ч</span></li>
-      <li style="display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;border:1px solid #DCE3EE;border-radius:16px"><span style="flex:none;width:44px;height:44px;border-radius:12px;background:#E6EEFF;color:#1554D1;font-weight:700;display:flex;align-items:center;justify-content:center">2</span><span style="flex:1;font-weight:600;font-size:16px;line-height:1.4">Структура воздушного пространства, с учётом Республики Казахстан</span><span style="flex:none;width:130px;display:flex;align-items:center;gap:10px;font-size:14px;color:#4B5565"><span style="flex:1;height:8px;border-radius:4px;background:#E6EEFF;overflow:hidden"><span style="display:block;width:100%;height:100%;border-radius:4px;background:#1F6BFF"></span></span>4 ч</span></li>
-      <li style="display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;border:1px solid #DCE3EE;border-radius:16px"><span style="flex:none;width:44px;height:44px;border-radius:12px;background:#E6EEFF;color:#1554D1;font-weight:700;display:flex;align-items:center;justify-content:center">3</span><span style="flex:1;font-weight:600;font-size:16px;line-height:1.4">Разрешения на выполнение полётов</span><span style="flex:none;width:130px;display:flex;align-items:center;gap:10px;font-size:14px;color:#4B5565"><span style="flex:1;height:8px;border-radius:4px;background:#E6EEFF;overflow:hidden"><span style="display:block;width:50%;height:100%;border-radius:4px;background:#1F6BFF"></span></span>2 ч</span></li>
-      <li style="display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;border:1px solid #DCE3EE;border-radius:16px"><span style="flex:none;width:44px;height:44px;border-radius:12px;background:#E6EEFF;color:#1554D1;font-weight:700;display:flex;align-items:center;justify-content:center">4</span><span style="flex:1;font-weight:600;font-size:16px;line-height:1.4">Планирование использования воздушного пространства, заявка</span><span style="flex:none;width:130px;display:flex;align-items:center;gap:10px;font-size:14px;color:#4B5565"><span style="flex:1;height:8px;border-radius:4px;background:#E6EEFF;overflow:hidden"><span style="display:block;width:100%;height:100%;border-radius:4px;background:#1F6BFF"></span></span>4 ч</span></li>
-      <li style="display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;border:1px solid #DCE3EE;border-radius:16px"><span style="flex:none;width:44px;height:44px;border-radius:12px;background:#E6EEFF;color:#1554D1;font-weight:700;display:flex;align-items:center;justify-content:center">5</span><span style="flex:1;font-weight:600;font-size:16px;line-height:1.4">Подготовка и выполнение полёта</span><span style="flex:none;width:130px;display:flex;align-items:center;gap:10px;font-size:14px;color:#4B5565"><span style="flex:1;height:8px;border-radius:4px;background:#E6EEFF;overflow:hidden"><span style="display:block;width:50%;height:100%;border-radius:4px;background:#1F6BFF"></span></span>2 ч</span></li>
-      <li style="display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;border:1px solid #DCE3EE;border-radius:16px"><span style="flex:none;width:44px;height:44px;border-radius:12px;background:#E6EEFF;color:#1554D1;font-weight:700;display:flex;align-items:center;justify-content:center">6</span><span style="flex:1;font-weight:600;font-size:16px;line-height:1.4">Возможности и ограничения человека, контроль угроз и ошибок</span><span style="flex:none;width:130px;display:flex;align-items:center;gap:10px;font-size:14px;color:#4B5565"><span style="flex:1;height:8px;border-radius:4px;background:#E6EEFF;overflow:hidden"><span style="display:block;width:50%;height:100%;border-radius:4px;background:#1F6BFF"></span></span>2 ч</span></li>
-      <li style="display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;border:1px solid #DCE3EE;border-radius:16px"><span style="flex:none;width:44px;height:44px;border-radius:12px;background:#E6EEFF;color:#1554D1;font-weight:700;display:flex;align-items:center;justify-content:center">7</span><span style="flex:1;font-weight:600;font-size:16px;line-height:1.4">Авиационная безопасность</span><span style="flex:none;width:130px;display:flex;align-items:center;gap:10px;font-size:14px;color:#4B5565"><span style="flex:1;height:8px;border-radius:4px;background:#E6EEFF;overflow:hidden"><span style="display:block;width:50%;height:100%;border-radius:4px;background:#1F6BFF"></span></span>2 ч</span></li>
-      <li style="display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;border:1px solid #DCE3EE;border-radius:16px"><span style="flex:none;width:44px;height:44px;border-radius:12px;background:#E6EEFF;color:#1554D1;font-weight:700;display:flex;align-items:center;justify-content:center">8</span><span style="flex:1;font-weight:600;font-size:16px;line-height:1.4">Безопасность полётов</span><span style="flex:none;width:130px;display:flex;align-items:center;gap:10px;font-size:14px;color:#4B5565"><span style="flex:1;height:8px;border-radius:4px;background:#E6EEFF;overflow:hidden"><span style="display:block;width:50%;height:100%;border-radius:4px;background:#1F6BFF"></span></span>2 ч</span></li>
+    <ol class="a-sv" style="flex:2 1 600px;min-width:0;list-style:none;padding:0;display:flex;flex-direction:column;gap:10px">
+      <li style="display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;border:1px solid #DCE3EE;border-radius:16px"><span style="flex:none;width:44px;height:44px;border-radius:12px;background:#E6EEFF;color:#1554D1;font-weight:700;display:flex;align-items:center;justify-content:center">1</span><span style="flex:1;font-weight:600;font-size:16px;line-height:1.4">Воздушное право (международное и национальное)</span><span style="flex:none;width:130px;display:flex;align-items:center;gap:10px;font-size:14px;color:#4B5565"><span style="flex:1;height:8px;border-radius:4px;background:#E6EEFF;overflow:hidden"><span class="a-bar" style="display:block;width:50%;height:100%;border-radius:4px;background:#1F6BFF"></span></span>2 ч</span></li>
+      <li style="display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;border:1px solid #DCE3EE;border-radius:16px"><span style="flex:none;width:44px;height:44px;border-radius:12px;background:#E6EEFF;color:#1554D1;font-weight:700;display:flex;align-items:center;justify-content:center">2</span><span style="flex:1;font-weight:600;font-size:16px;line-height:1.4">Структура воздушного пространства, с учётом Республики Казахстан</span><span style="flex:none;width:130px;display:flex;align-items:center;gap:10px;font-size:14px;color:#4B5565"><span style="flex:1;height:8px;border-radius:4px;background:#E6EEFF;overflow:hidden"><span class="a-bar" style="display:block;width:100%;height:100%;border-radius:4px;background:#1F6BFF"></span></span>4 ч</span></li>
+      <li style="display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;border:1px solid #DCE3EE;border-radius:16px"><span style="flex:none;width:44px;height:44px;border-radius:12px;background:#E6EEFF;color:#1554D1;font-weight:700;display:flex;align-items:center;justify-content:center">3</span><span style="flex:1;font-weight:600;font-size:16px;line-height:1.4">Разрешения на выполнение полётов</span><span style="flex:none;width:130px;display:flex;align-items:center;gap:10px;font-size:14px;color:#4B5565"><span style="flex:1;height:8px;border-radius:4px;background:#E6EEFF;overflow:hidden"><span class="a-bar" style="display:block;width:50%;height:100%;border-radius:4px;background:#1F6BFF"></span></span>2 ч</span></li>
+      <li style="display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;border:1px solid #DCE3EE;border-radius:16px"><span style="flex:none;width:44px;height:44px;border-radius:12px;background:#E6EEFF;color:#1554D1;font-weight:700;display:flex;align-items:center;justify-content:center">4</span><span style="flex:1;font-weight:600;font-size:16px;line-height:1.4">Планирование использования воздушного пространства, заявка</span><span style="flex:none;width:130px;display:flex;align-items:center;gap:10px;font-size:14px;color:#4B5565"><span style="flex:1;height:8px;border-radius:4px;background:#E6EEFF;overflow:hidden"><span class="a-bar" style="display:block;width:100%;height:100%;border-radius:4px;background:#1F6BFF"></span></span>4 ч</span></li>
+      <li style="display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;border:1px solid #DCE3EE;border-radius:16px"><span style="flex:none;width:44px;height:44px;border-radius:12px;background:#E6EEFF;color:#1554D1;font-weight:700;display:flex;align-items:center;justify-content:center">5</span><span style="flex:1;font-weight:600;font-size:16px;line-height:1.4">Подготовка и выполнение полёта</span><span style="flex:none;width:130px;display:flex;align-items:center;gap:10px;font-size:14px;color:#4B5565"><span style="flex:1;height:8px;border-radius:4px;background:#E6EEFF;overflow:hidden"><span class="a-bar" style="display:block;width:50%;height:100%;border-radius:4px;background:#1F6BFF"></span></span>2 ч</span></li>
+      <li style="display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;border:1px solid #DCE3EE;border-radius:16px"><span style="flex:none;width:44px;height:44px;border-radius:12px;background:#E6EEFF;color:#1554D1;font-weight:700;display:flex;align-items:center;justify-content:center">6</span><span style="flex:1;font-weight:600;font-size:16px;line-height:1.4">Возможности и ограничения человека, контроль угроз и ошибок</span><span style="flex:none;width:130px;display:flex;align-items:center;gap:10px;font-size:14px;color:#4B5565"><span style="flex:1;height:8px;border-radius:4px;background:#E6EEFF;overflow:hidden"><span class="a-bar" style="display:block;width:50%;height:100%;border-radius:4px;background:#1F6BFF"></span></span>2 ч</span></li>
+      <li style="display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;border:1px solid #DCE3EE;border-radius:16px"><span style="flex:none;width:44px;height:44px;border-radius:12px;background:#E6EEFF;color:#1554D1;font-weight:700;display:flex;align-items:center;justify-content:center">7</span><span style="flex:1;font-weight:600;font-size:16px;line-height:1.4">Авиационная безопасность</span><span style="flex:none;width:130px;display:flex;align-items:center;gap:10px;font-size:14px;color:#4B5565"><span style="flex:1;height:8px;border-radius:4px;background:#E6EEFF;overflow:hidden"><span class="a-bar" style="display:block;width:50%;height:100%;border-radius:4px;background:#1F6BFF"></span></span>2 ч</span></li>
+      <li style="display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;border:1px solid #DCE3EE;border-radius:16px"><span style="flex:none;width:44px;height:44px;border-radius:12px;background:#E6EEFF;color:#1554D1;font-weight:700;display:flex;align-items:center;justify-content:center">8</span><span style="flex:1;font-weight:600;font-size:16px;line-height:1.4">Безопасность полётов</span><span style="flex:none;width:130px;display:flex;align-items:center;gap:10px;font-size:14px;color:#4B5565"><span style="flex:1;height:8px;border-radius:4px;background:#E6EEFF;overflow:hidden"><span class="a-bar" style="display:block;width:50%;height:100%;border-radius:4px;background:#1F6BFF"></span></span>2 ч</span></li>
     </ol>
   </div>
 </section>
@@ -220,37 +282,37 @@ button{cursor:pointer}
 <!-- Типы беспилотников -->
 <section id="types" style="background:#F1F5FC;padding:96px 0">
   <div class="wrap" style="display:flex;flex-direction:column;gap:40px">
-    <div style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+    <div class="a-rv" style="display:flex;flex-direction:column;gap:16px;max-width:760px">
       <span style="font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#1F6BFF">На курсе</span>
       <h2 style="font-size:38px;line-height:1.18">Какие бывают беспилотники</h2>
       <p style="font-size:17px;line-height:1.6;color:#4B5565">На курсе разбираем типы БАС и чем они отличаются в полёте.</p>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px">
-      <div style="background:#FFFFFF;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
+    <div class="a-st" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px">
+      <div class="a-lift" style="background:#FFFFFF;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
         <div style="aspect-ratio:3 / 2;background:#E6EEFF;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box">
-          <svg aria-hidden="true" viewBox="0 0 220 130" style="width:100%;height:auto"><g fill="#8D9AAE" opacity=".55"><ellipse cx="38" cy="30" rx="32" ry="4"></ellipse><ellipse cx="182" cy="30" rx="32" ry="4"></ellipse><ellipse cx="56" cy="72" rx="34" ry="4.5"></ellipse><ellipse cx="164" cy="72" rx="34" ry="4.5"></ellipse></g><g stroke="#2B3038" stroke-width="7" stroke-linecap="round"><line x1="110" y1="60" x2="38" y2="40"></line><line x1="110" y1="60" x2="182" y2="40"></line><line x1="110" y1="66" x2="56" y2="84"></line><line x1="110" y1="66" x2="164" y2="84"></line></g><g fill="#2B3038"><rect x="32" y="31" width="12" height="13" rx="3"></rect><rect x="176" y="31" width="12" height="13" rx="3"></rect><rect x="50" y="73" width="12" height="14" rx="3"></rect><rect x="158" y="73" width="12" height="14" rx="3"></rect></g><path d="M82 52 Q110 38 138 52 L142 74 Q110 86 78 74Z" fill="#FFFFFF"></path><path d="M78 74 Q110 86 142 74 L141 78 Q110 90 79 78Z" fill="#2B3038" opacity=".35"></path><rect x="96" y="63" width="28" height="4" rx="2" fill="#1F6BFF"></rect><rect x="103" y="80" width="14" height="6" rx="2" fill="#2B3038"></rect><circle cx="110" cy="93" r="10" fill="#2B3038"></circle><circle cx="110" cy="94" r="5" fill="#15284D"></circle></svg>
+          <svg aria-hidden="true" viewBox="0 0 220 130" style="width:100%;height:auto"><g fill="#8D9AAE" opacity=".55"><ellipse class="a-p" cx="38" cy="30" rx="32" ry="4"></ellipse><ellipse class="a-p" cx="182" cy="30" rx="32" ry="4"></ellipse><ellipse class="a-p" cx="56" cy="72" rx="34" ry="4.5"></ellipse><ellipse class="a-p" cx="164" cy="72" rx="34" ry="4.5"></ellipse></g><g stroke="#2B3038" stroke-width="7" stroke-linecap="round"><line x1="110" y1="60" x2="38" y2="40"></line><line x1="110" y1="60" x2="182" y2="40"></line><line x1="110" y1="66" x2="56" y2="84"></line><line x1="110" y1="66" x2="164" y2="84"></line></g><g fill="#2B3038"><rect x="32" y="31" width="12" height="13" rx="3"></rect><rect x="176" y="31" width="12" height="13" rx="3"></rect><rect x="50" y="73" width="12" height="14" rx="3"></rect><rect x="158" y="73" width="12" height="14" rx="3"></rect></g><path d="M82 52 Q110 38 138 52 L142 74 Q110 86 78 74Z" fill="#FFFFFF"></path><path d="M78 74 Q110 86 142 74 L141 78 Q110 90 79 78Z" fill="#2B3038" opacity=".35"></path><rect x="96" y="63" width="28" height="4" rx="2" fill="#1F6BFF"></rect><rect x="103" y="80" width="14" height="6" rx="2" fill="#2B3038"></rect><circle cx="110" cy="93" r="10" fill="#2B3038"></circle><circle cx="110" cy="94" r="5" fill="#15284D"></circle></svg>
         </div>
         <div style="padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px"><h3 style="font-size:17px;font-weight:700">Мультикоптер</h3><p style="font-size:14px;line-height:1.5;color:#4B5565">Несколько винтов, зависает на месте. Самый частый тип у любителей.</p></div>
       </div>
-      <div style="background:#FFFFFF;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
+      <div class="a-lift" style="background:#FFFFFF;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
         <div style="aspect-ratio:3 / 2;background:#E6EEFF;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box">
           <svg aria-hidden="true" viewBox="0 0 220 130" style="width:100%;height:auto"><path d="M18 60 L104 52 L116 52 L202 60 L198 72 L116 70 L104 70 L22 72Z" fill="#FFFFFF"></path><rect x="102" y="22" width="16" height="92" rx="8" fill="#FFFFFF"></rect><path d="M80 104 L140 104 L136 114 L84 114Z" fill="#2B3038"></path><rect x="22" y="66" width="22" height="5" rx="2" fill="#1F6BFF"></rect><rect x="176" y="66" width="22" height="5" rx="2" fill="#1F6BFF"></rect><ellipse cx="110" cy="119" rx="20" ry="3" fill="#8D9AAE" opacity=".6"></ellipse><circle cx="110" cy="34" r="4" fill="#15284D"></circle></svg>
         </div>
         <div style="padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px"><h3 style="font-size:17px;font-weight:700">Самолётного типа</h3><p style="font-size:14px;line-height:1.5;color:#4B5565">Летит за счёт крыла, долго держится в воздухе, нужна полоса или катапульта.</p></div>
       </div>
-      <div style="background:#FFFFFF;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
+      <div class="a-lift" style="background:#FFFFFF;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
         <div style="aspect-ratio:3 / 2;background:#E6EEFF;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box">
           <svg aria-hidden="true" viewBox="0 0 220 130" style="width:100%;height:auto"><g fill="#8D9AAE" opacity=".35"><circle cx="66" cy="30" r="20"></circle><circle cx="154" cy="30" r="20"></circle><circle cx="66" cy="96" r="20"></circle><circle cx="154" cy="96" r="20"></circle></g><path d="M14 60 L104 54 L116 54 L206 60 L202 70 L116 68 L104 68 L18 70Z" fill="#FFFFFF"></path><g fill="#2B3038"><rect x="63" y="28" width="6" height="70" rx="3"></rect><rect x="151" y="28" width="6" height="70" rx="3"></rect><circle cx="66" cy="30" r="5"></circle><circle cx="154" cy="30" r="5"></circle><circle cx="66" cy="96" r="5"></circle><circle cx="154" cy="96" r="5"></circle></g><rect x="103" y="24" width="14" height="88" rx="7" fill="#FFFFFF"></rect><path d="M86 106 L134 106 L131 114 L89 114Z" fill="#2B3038"></path><rect x="14" y="62" width="20" height="5" rx="2" fill="#1F6BFF"></rect><rect x="186" y="62" width="20" height="5" rx="2" fill="#1F6BFF"></rect></svg>
         </div>
         <div style="padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px"><h3 style="font-size:17px;font-weight:700">Гибрид (VTOL)</h3><p style="font-size:14px;line-height:1.5;color:#4B5565">Взлетает вертикально как коптер, а летит как самолёт.</p></div>
       </div>
-      <div style="background:#FFFFFF;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
+      <div class="a-lift" style="background:#FFFFFF;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
         <div style="aspect-ratio:3 / 2;background:#E6EEFF;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box">
           <svg aria-hidden="true" viewBox="0 0 220 130" style="width:100%;height:auto"><g stroke="#2B3038" stroke-width="9" stroke-linecap="round"><line x1="70" y1="30" x2="150" y2="100"></line><line x1="150" y1="30" x2="70" y2="100"></line></g><g fill="none" stroke="#2B3038" stroke-width="4"><circle cx="64" cy="26" r="24"></circle><circle cx="156" cy="26" r="24"></circle><circle cx="64" cy="104" r="24"></circle><circle cx="156" cy="104" r="24"></circle></g><g fill="#8D9AAE" opacity=".4"><circle cx="64" cy="26" r="21"></circle><circle cx="156" cy="26" r="21"></circle><circle cx="64" cy="104" r="21"></circle><circle cx="156" cy="104" r="21"></circle></g><g fill="#2B3038"><circle cx="64" cy="26" r="6"></circle><circle cx="156" cy="26" r="6"></circle><circle cx="64" cy="104" r="6"></circle><circle cx="156" cy="104" r="6"></circle></g><rect x="92" y="46" width="36" height="40" rx="8" fill="#FFFFFF"></rect><rect x="100" y="38" width="20" height="12" rx="4" fill="#2B3038"></rect><circle cx="110" cy="44" r="3.5" fill="#15284D"></circle><rect x="96" y="70" width="28" height="5" rx="2" fill="#1F6BFF"></rect></svg>
         </div>
         <div style="padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px"><h3 style="font-size:17px;font-weight:700">FPV-дрон</h3><p style="font-size:14px;line-height:1.5;color:#4B5565">Управление через очки от первого лица, быстрый и манёвренный.</p></div>
       </div>
-      <div style="background:#FFFFFF;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
+      <div class="a-lift" style="background:#FFFFFF;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
         <div style="aspect-ratio:3 / 2;background:#E6EEFF;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box">
           <svg aria-hidden="true" viewBox="0 0 220 130" style="width:100%;height:auto"><ellipse cx="96" cy="30" rx="80" ry="4" fill="#8D9AAE" opacity=".55"></ellipse><rect x="92" y="30" width="8" height="14" fill="#2B3038"></rect><path d="M60 52 Q66 40 100 40 Q130 40 136 56 L136 70 Q130 80 100 80 L74 80 Q58 78 58 64Z" fill="#FFFFFF"></path><path d="M66 50 Q74 44 96 44 L94 56 L64 58Z" fill="#15284D" opacity=".8"></path><path d="M134 58 L198 54 L198 62 L134 70Z" fill="#FFFFFF"></path><rect x="190" y="42" width="8" height="22" rx="3" fill="#2B3038"></rect><ellipse cx="194" cy="53" rx="3" ry="14" fill="#8D9AAE" opacity=".55"></ellipse><rect x="92" y="64" width="34" height="4" rx="2" fill="#1F6BFF"></rect><g stroke="#2B3038" stroke-width="4" stroke-linecap="round"><line x1="76" y1="80" x2="72" y2="96"></line><line x1="118" y1="80" x2="122" y2="96"></line><line x1="56" y1="96" x2="138" y2="96"></line></g></svg>
         </div>
@@ -263,7 +325,7 @@ button{cursor:pointer}
 <!-- Стоимость -->
 <section id="cost" style="padding:104px 0 0">
   <div class="wrap">
-    <div class="pad-lg" style="position:relative;overflow:hidden;border-radius:32px;background:#1F6BFF;padding:64px;display:flex;flex-wrap:wrap;gap:40px 64px;color:#FFFFFF">
+    <div class="pad-lg a-pop" style="position:relative;overflow:hidden;border-radius:32px;background:#1F6BFF;padding:64px;display:flex;flex-wrap:wrap;gap:40px 64px;color:#FFFFFF">
       <svg aria-hidden="true" width="520" height="300" viewBox="0 0 520 300" style="position:absolute;left:-120px;bottom:0">
         <g fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5">
           <path d="M180 300a80 80 0 0 1 160 0"></path>
@@ -271,7 +333,7 @@ button{cursor:pointer}
           <path d="M60 300a200 200 0 0 1 400 0"></path>
           <path d="M0 300a260 260 0 0 1 520 0"></path>
         </g>
-        <path d="M222 300a38 38 0 0 1 76 0z" fill="#FFC72C"></path>
+        <path class="a-sun2" d="M222 300a38 38 0 0 1 76 0z" fill="#FFC72C"></path>
       </svg>
       <div style="position:relative;flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px">
         <span style="font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#E3ECFF">Стоимость курса</span>
@@ -281,7 +343,7 @@ button{cursor:pointer}
       </div>
       <div style="position:relative;flex:1 1 420px;min-width:0;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.24);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:18px">
         <h3 style="font-family:'Unbounded',sans-serif;font-size:20px;font-weight:500">Что входит</h3>
-        <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:14px;font-size:16px;line-height:1.5">
+        <ul class="a-sv" style="list-style:none;padding:0;display:flex;flex-direction:column;gap:14px;font-size:16px;line-height:1.5">
           <li style="display:flex;gap:12px;align-items:flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC72C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"></circle><path d="M8 12l3 3 5-6"></path></svg>20 часов занятий в Zoom или Google Meet</li>
           <li style="display:flex;gap:12px;align-items:flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC72C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"></circle><path d="M8 12l3 3 5-6"></path></svg>Учебное пособие по каждому модулю</li>
           <li style="display:flex;gap:12px;align-items:flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC72C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"></circle><path d="M8 12l3 3 5-6"></path></svg>Вопросы «Проверьте себя» после модулей</li>
@@ -297,7 +359,7 @@ button{cursor:pointer}
 <!-- Сертификат -->
 <section style="padding:104px 0">
   <div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px 64px;align-items:center">
-    <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px">
+    <div class="a-rv" style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px">
       <span style="font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#1F6BFF">Документ</span>
       <h2 style="font-size:38px;line-height:1.18">Сертификат по итогам курса</h2>
       <p style="font-size:17px;line-height:1.6;color:#4B5565">После итогового теста вы получаете сертификат об успешном прохождении теоретического обучения в электронном виде.</p>
@@ -306,7 +368,7 @@ button{cursor:pointer}
         <p style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px"><span>Статус согласования программы с ААК:</span><span style="background:#FFF0B8;color:#5A4300;border-radius:5px;padding:0 6px;font-weight:600">уточнить перед запуском сайта</span></p>
       </div>
     </div>
-    <div style="flex:1 1 520px;min-width:0">
+    <div class="a-tilt" style="flex:1 1 520px;min-width:0">
       <img src="assets/cert.jpg" alt="Образец сертификата KAZSKYRON об успешном прохождении теоретического обучения" style="display:block;width:100%;height:auto;aspect-ratio:1600 / 1132;border-radius:16px;border:1px solid #DCE3EE;box-shadow:0 24px 60px -28px rgba(20,40,90,0.55)">
     </div>
   </div>
@@ -315,17 +377,17 @@ button{cursor:pointer}
 <!-- Новости -->
 <section id="news" style="background:#F1F5FC;padding:96px 0">
   <div class="wrap" style="display:flex;flex-direction:column;gap:40px">
-    <div style="display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between">
+    <div class="a-rv" style="display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between">
       <div style="display:flex;flex-direction:column;gap:16px">
         <span style="font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#1F6BFF">Новости</span>
         <h2 style="font-size:38px;line-height:1.18">Новости школы</h2>
       </div>
       <a href="#news" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:16px;color:#1F6BFF">Все новости<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px">
-      <a href="#news" style="background:#FFFFFF;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;color:#1A1E25">
+    <div class="a-st" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px">
+      <a href="#news" class="a-lift" style="background:#FFFFFF;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;color:#1A1E25">
         <div style="aspect-ratio:16 / 8;background:#E6EEFF;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box">
-          <svg aria-hidden="true" viewBox="0 0 220 130" style="width:58%;height:auto"><g fill="#8D9AAE" opacity=".55"><ellipse cx="38" cy="30" rx="32" ry="4"></ellipse><ellipse cx="182" cy="30" rx="32" ry="4"></ellipse><ellipse cx="56" cy="72" rx="34" ry="4.5"></ellipse><ellipse cx="164" cy="72" rx="34" ry="4.5"></ellipse></g><g stroke="#2B3038" stroke-width="7" stroke-linecap="round"><line x1="110" y1="60" x2="38" y2="40"></line><line x1="110" y1="60" x2="182" y2="40"></line><line x1="110" y1="66" x2="56" y2="84"></line><line x1="110" y1="66" x2="164" y2="84"></line></g><path d="M82 52 Q110 38 138 52 L142 74 Q110 86 78 74Z" fill="#FFFFFF"></path><rect x="96" y="63" width="28" height="4" rx="2" fill="#1F6BFF"></rect><circle cx="110" cy="93" r="10" fill="#2B3038"></circle></svg>
+          <svg aria-hidden="true" viewBox="0 0 220 130" style="width:58%;height:auto"><g fill="#8D9AAE" opacity=".55"><ellipse class="a-p" cx="38" cy="30" rx="32" ry="4"></ellipse><ellipse class="a-p" cx="182" cy="30" rx="32" ry="4"></ellipse><ellipse class="a-p" cx="56" cy="72" rx="34" ry="4.5"></ellipse><ellipse class="a-p" cx="164" cy="72" rx="34" ry="4.5"></ellipse></g><g stroke="#2B3038" stroke-width="7" stroke-linecap="round"><line x1="110" y1="60" x2="38" y2="40"></line><line x1="110" y1="60" x2="182" y2="40"></line><line x1="110" y1="66" x2="56" y2="84"></line><line x1="110" y1="66" x2="164" y2="84"></line></g><path d="M82 52 Q110 38 138 52 L142 74 Q110 86 78 74Z" fill="#FFFFFF"></path><rect x="96" y="63" width="28" height="4" rx="2" fill="#1F6BFF"></rect><circle cx="110" cy="93" r="10" fill="#2B3038"></circle></svg>
         </div>
         <div style="padding:24px 28px 28px;display:flex;flex-direction:column;gap:12px;flex:1">
           <span style="align-self:flex-start;font-size:13px;font-weight:600;background:#FFF0B8;color:#5A4300;border-radius:5px;padding:0 6px">дата</span>
@@ -334,7 +396,7 @@ button{cursor:pointer}
           <span style="margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#1F6BFF">Читать<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
         </div>
       </a>
-      <a href="#news" style="background:#FFFFFF;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;color:#1A1E25">
+      <a href="#news" class="a-lift" style="background:#FFFFFF;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;color:#1A1E25">
         <div style="aspect-ratio:16 / 8;background:#E6EEFF;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box">
           <svg aria-hidden="true" viewBox="0 0 220 130" style="width:58%;height:auto"><path d="M18 60 L104 52 L116 52 L202 60 L198 72 L116 70 L104 70 L22 72Z" fill="#FFFFFF"></path><rect x="102" y="22" width="16" height="92" rx="8" fill="#FFFFFF"></rect><path d="M80 104 L140 104 L136 114 L84 114Z" fill="#2B3038"></path><rect x="22" y="66" width="22" height="5" rx="2" fill="#1F6BFF"></rect><rect x="176" y="66" width="22" height="5" rx="2" fill="#1F6BFF"></rect><circle cx="110" cy="34" r="4" fill="#15284D"></circle></svg>
         </div>
@@ -345,7 +407,7 @@ button{cursor:pointer}
           <span style="margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#1F6BFF">Читать<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
         </div>
       </a>
-      <a href="#news" style="background:#FFFFFF;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;color:#1A1E25">
+      <a href="#news" class="a-lift" style="background:#FFFFFF;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;color:#1A1E25">
         <div style="aspect-ratio:16 / 8;background:#E6EEFF;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box">
           <svg aria-hidden="true" viewBox="0 0 220 130" style="width:58%;height:auto"><g stroke="#2B3038" stroke-width="9" stroke-linecap="round"><line x1="70" y1="30" x2="150" y2="100"></line><line x1="150" y1="30" x2="70" y2="100"></line></g><g fill="none" stroke="#2B3038" stroke-width="4"><circle cx="64" cy="26" r="24"></circle><circle cx="156" cy="26" r="24"></circle><circle cx="64" cy="104" r="24"></circle><circle cx="156" cy="104" r="24"></circle></g><rect x="92" y="46" width="36" height="40" rx="8" fill="#FFFFFF"></rect><rect x="96" y="70" width="28" height="5" rx="2" fill="#1F6BFF"></rect></svg>
         </div>
@@ -363,7 +425,7 @@ button{cursor:pointer}
 <!-- Вопросы -->
 <section id="faq" style="padding:104px 0">
   <div class="wrap" style="display:flex;flex-wrap:wrap;gap:40px 80px;align-items:flex-start">
-    <div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:16px">
+    <div class="a-rv" style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:16px">
       <span style="font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#1F6BFF">Вопросы и ответы</span>
       <h2 style="font-size:38px;line-height:1.18">Остались вопросы?</h2>
       <p style="font-size:17px;line-height:1.6;color:#4B5565">Напишите в WhatsApp или оставьте номер. Менеджер расскажет о ближайшей группе и оплате.</p>
@@ -378,7 +440,7 @@ button{cursor:pointer}
         </a>
       </div>
     </div>
-    <div style="flex:2 1 560px;min-width:0;border-top:1px solid #DCE3EE">
+    <div class="a-sv" style="flex:2 1 560px;min-width:0;border-top:1px solid #DCE3EE">
       <div style="border-bottom:1px solid #DCE3EE">
         <h3><button type="button" aria-expanded="true" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0;border:0;background:transparent;text-align:left;font-family:'Manrope',sans-serif;font-size:18px;font-weight:700;color:#1A1E25">С какого возраста можно учиться?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F6BFF" stroke-width="2" stroke-linecap="round" style="flex:none;transform:rotate(45deg);transition:transform 0.25s"><path d="M12 5v14M5 12h14"></path></svg></button></h3>
         <p style="padding:0 48px 22px 0;font-size:16px;line-height:1.6;color:#4B5565">С 16 лет.</p>
@@ -410,8 +472,8 @@ button{cursor:pointer}
 <!-- Заявка -->
 <section id="contacts" style="padding:0 0 104px">
   <div class="wrap">
-    <div class="pad-lg" style="border-radius:32px;background:#E6EEFF;padding:64px;display:flex;flex-wrap:wrap;gap:48px 64px">
-      <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:20px">
+    <div class="pad-lg a-pop" style="border-radius:32px;background:#E6EEFF;padding:64px;display:flex;flex-wrap:wrap;gap:48px 64px">
+      <div class="a-rv" style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:20px">
         <h2 style="font-size:38px;line-height:1.18">Заявка на консультацию</h2>
         <p style="font-size:17px;line-height:1.6;color:#3D4757">Оставьте номер — менеджер расскажет о ближайшей группе и оплате. Быстрее всего ответим в WhatsApp.</p>
         <ul style="list-style:none;padding:24px 0 0;margin-top:8px;border-top:1px solid #C9D7F2;display:flex;flex-direction:column;gap:16px;font-size:15px">

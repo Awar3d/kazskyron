@@ -55,6 +55,8 @@ def build(inline: bool) -> str:
     src = src.replace("<x-dc>\n", "").replace("</x-dc>\n", "")
     if inline:
         helmet = helmet.replace("body{margin:0;", "html,body{width:1440px}body{margin:0;")
+        # Figma снимает статичный кадр: без анимаций и полосы прогресса
+        helmet += "<style>*,*::before,*::after{animation:none !important;transition:none !important}.a-progress{display:none !important}</style>\n"
     else:
         # черновик с заглушками — не индексировать
         helmet = '<meta name="robots" content="noindex">\n' + helmet

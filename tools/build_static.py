@@ -1,7 +1,7 @@
 """Собирает статичную HTML-страницу из исходника макета (design/source/Main.dc.html).
 
 Запуск из корня репозитория:
-    python3 tools/build_static.py            # design/index.html, картинки по ссылке на assets/
+    python3 tools/build_static.py            # index.html в корне (GitHub Pages), картинки по ссылке на assets/
     python3 tools/build_static.py --inline   # build/figma.html, картинки внутри файла (для импорта в Figma)
 """
 import base64
@@ -55,13 +55,16 @@ def build(inline: bool) -> str:
     src = src.replace("<x-dc>\n", "").replace("</x-dc>\n", "")
     if inline:
         helmet = helmet.replace("body{margin:0;", "html,body{width:1440px}body{margin:0;")
+    else:
+        # черновик с заглушками — не индексировать
+        helmet = '<meta name="robots" content="noindex">\n' + helmet
     src = src.replace("</head>", helmet + "</head>")
     for blob_id, (mime, rel) in BLOBS.items():
         if inline:
             data = base64.b64encode((ROOT / rel).read_bytes()).decode()
             url = f"data:{mime};base64,{data}"
         else:
-            url = "../" + rel
+            url = rel
         src = src.replace(f"/_blob/{blob_id}", url)
     assert "{{" not in src and "sc-if" not in src and "/_blob/" not in src
     return src
@@ -69,7 +72,7 @@ def build(inline: bool) -> str:
 
 if __name__ == "__main__":
     inline = "--inline" in sys.argv
-    out = ROOT / ("build/figma.html" if inline else "design/index.html")
+    out = ROOT / ("build/figma.html" if inline else "index.html")
     out.parent.mkdir(exist_ok=True)
     out.write_text(build(inline), encoding="utf-8")
     print(out.relative_to(ROOT))

@@ -4,7 +4,8 @@
 
 - **Figma:** https://www.figma.com/design/Owik5CYOxjABdpQQLwbVLA
 - **Интерактивный макет (claude.ai):** https://claude.ai/artifact/NApzYKQWEgoRw1hst2yZnV
-- **Посмотреть локально:** открыть `design/index.html` в браузере.
+- **Сайт (GitHub Pages):** https://awar3d.github.io/kazskyron/
+- **Посмотреть локально:** открыть `index.html` в браузере.
 
 ## Основа
 
@@ -16,11 +17,11 @@
 
 | Путь | Что это |
 |---|---|
-| `design/index.html` | Статичная страница, открывается в браузере |
+| `index.html` | Статичная страница; её показывает GitHub Pages |
 | `design/source/Main.dc.html`, `canvas.json` | Исходник макета на claude.ai |
 | `assets/` | Логотипы (светлый и тёмный) и образец сертификата |
 | `reference/client-variant.html` | Вариант, который сделал клиент |
-| `tools/build_static.py` | Пересобирает `design/index.html` из исходника; с флагом `--inline` собирает `build/figma.html` для импорта в Figma |
+| `tools/build_static.py` | Пересобирает `index.html` из исходника; с флагом `--inline` собирает `build/figma.html` для импорта в Figma |
 
 ## Что нужно получить от клиента
 

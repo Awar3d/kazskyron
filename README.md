@@ -20,6 +20,7 @@
 | `index.html` | Статичная страница; её показывает GitHub Pages |
 | `design/source/Main.dc.html`, `canvas.json` | Исходник макета на claude.ai |
 | `assets/` | Логотипы (светлый и тёмный) и образец сертификата |
+| `assets/anim.js` | Переход-«шторка» при клике по меню и появление блоков при прокрутке |
 | `reference/client-variant.html` | Вариант, который сделал клиент |
 | `tools/build_static.py` | Пересобирает `index.html` из исходника; с флагом `--inline` собирает `build/figma.html` для импорта в Figma |
 

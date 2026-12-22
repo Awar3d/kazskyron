@@ -60,6 +60,13 @@ def build(inline: bool) -> str:
     else:
         # черновик с заглушками — не индексировать
         helmet = '<meta name="robots" content="noindex">\n' + helmet
+        # переходы по меню и появление блоков (assets/anim.js); без JS страница остаётся статичной
+        helmet = (
+            "<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)"
+            "{document.documentElement.classList.add('js-anim');"
+            "setTimeout(function(){if(!window.__animReady)document.documentElement.classList.remove('js-anim')},3000)}</script>\n"
+            '<script src="assets/anim.js" defer></script>\n'
+        ) + helmet
     src = src.replace("</head>", helmet + "</head>")
     for blob_id, (mime, rel) in BLOBS.items():
         if inline:

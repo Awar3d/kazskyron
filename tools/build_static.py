@@ -18,7 +18,7 @@ ACCENT = "#1F6BFF"
 BLOBS = {
     "4154a776c4524f9348e01df5f85e42a6": ("image/svg+xml", "assets/logo-light.svg"),
     "47d230a1a51226431adedc6ca7b0a0b7": ("image/svg+xml", "assets/logo-dark.svg"),
-    "e73a13ebabdad776158828dc9c646428": ("image/jpeg", "assets/cert.jpg"),
+    "2f62cab58e1d0cc05ef9484b54e7f798": ("image/jpeg", "assets/cert.jpg"),
 }
 
 

@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KAZSKYRON — новости</title>
 <script src="./support.js"></script>
 </head>
@@ -42,12 +43,12 @@ button{cursor:pointer}
   .a-hero>:nth-child(4){animation-delay:.24s}
   .a-hero>:nth-child(5){animation-delay:.32s}
   .a-sky{animation:a-pop 1s .1s cubic-bezier(.2,.7,.2,1) both}
-  .a-arcs>path{stroke-dasharray:var(--l);animation:a-draw 1.8s cubic-bezier(.3,.6,.2,1) both}
-  .a-arcs>path:nth-child(1){--l:253;animation-delay:.35s}
-  .a-arcs>path:nth-child(2){--l:410;animation-delay:.45s}
-  .a-arcs>path:nth-child(3){--l:598;animation-delay:.55s}
-  .a-arcs>path:nth-child(4){--l:818;animation-delay:.65s}
-  .a-arcs>path:nth-child(5){--l:1070;animation-delay:.75s}
+  .a-arcs>path{stroke-dasharray:var(--l);animation:a-draw 1.8s cubic-bezier(.3,.6,.2,1) both,a-ping 4.2s ease-in-out infinite}
+  .a-arcs>path:nth-child(1){--l:253;animation-delay:.35s,2.4s}
+  .a-arcs>path:nth-child(2){--l:410;animation-delay:.45s,2.7s}
+  .a-arcs>path:nth-child(3){--l:598;animation-delay:.55s,3s}
+  .a-arcs>path:nth-child(4){--l:818;animation-delay:.65s,3.3s}
+  .a-arcs>path:nth-child(5){--l:1070;animation-delay:.75s,3.6s}
   .a-sun{animation:a-sun 1.4s .4s cubic-bezier(.2,.7,.2,1) both}
   .a-fly{transform-box:fill-box;transform-origin:center;animation:a-fly 1.6s .5s cubic-bezier(.2,.8,.2,1) both}
   .a-bob{transform-box:fill-box;transform-origin:center;animation:a-bob 5s 2.1s ease-in-out infinite}
@@ -82,7 +83,6 @@ button{cursor:pointer}
 .kz-arrive .a-hero>*,.kz-arrive .a-sky,.kz-arrive .a-arcs>path,.kz-arrive .a-sun,.kz-arrive .a-fly,.kz-arrive .a-card-in{animation-play-state:paused}
 .g-wide{grid-column:span 2}
 .g-tall{grid-row:span 2}
-@media (max-width:640px){.g-wide{grid-column:auto}.g-tall{grid-row:auto}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .a-instant,.a-instant *{transition:none !important}
 .js-anim .a-rv,.js-anim .a-st>*,.js-anim .a-sv>*,.js-anim .a-pop,.js-anim .a-tilt{animation:none;opacity:0;transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0s),translate .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
@@ -103,6 +103,90 @@ button{cursor:pointer}
 .js-anim .a-sv>:nth-child(7){--d:0.36s}
 .js-anim .a-sv>:nth-child(8){--d:0.42s}
 .js-anim .in{opacity:1 !important;transform:none !important}
+:root{--s104:104px;--s96:96px;--s88:88px;--s72:72px;--s64:64px;--s56:56px}
+.k-menu{visibility:hidden;clip-path:circle(0px at calc(100% - 42px) 32px);transition:clip-path .5s cubic-bezier(.7,0,.3,1),visibility 0s .5s}
+.k-menu.open{visibility:visible;clip-path:circle(160vmax at calc(100% - 42px) 32px);transition:clip-path .65s cubic-bezier(.7,0,.3,1),visibility 0s}
+.k-mi{opacity:0;transform:translateY(26px);transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.k-menu.open .k-mi{opacity:1;transform:none;transition-delay:calc(.2s + var(--i)*.05s)}
+.k-mi[aria-current]{color:#FFC72C !important}
+.k-dock{display:none}
+.a-ticker-track{animation:a-marquee 38s linear infinite}
+.a-ticker:hover .a-ticker-track{animation-play-state:paused}
+@keyframes a-marquee{to{transform:translateX(-50%)}}
+@keyframes a-ping{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes a-word{from{transform:translateY(110%) rotate(5deg)}to{transform:none}}
+.a-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.a-w>span{display:inline-block;animation:a-word .95s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.1s + var(--i)*.07s)}
+.js-anim .a-hero>h1{animation:none}
+.js-anim .a-hero>h1:not(.a-split){opacity:0}
+.kz-arrive .a-w>span{animation-play-state:paused}
+.k-faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.2,.7,.2,1)}
+.k-faq-a>div{min-height:0;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .42s}
+.k-faq-a[data-open=true]{grid-template-rows:1fr}
+.k-faq-a[data-open=true]>div{visibility:visible;opacity:1;transition:opacity .4s .08s,visibility 0s}
+.a-btn{position:relative;overflow:hidden;isolation:isolate}
+.a-btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.32) 50%,transparent 75%);transform:translateX(-130%)}
+a>svg[width="18"]{transition:translate .3s cubic-bezier(.2,.7,.2,1)}
+.js-anim .a-st>figure>img{scale:1.22;transition:scale 1.8s cubic-bezier(.2,.7,.2,1)}
+.js-anim .a-st>figure.in>img{scale:1}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .a-btn:hover{translate:0 -2px;box-shadow:0 14px 28px -14px rgba(31,107,255,.9)}
+  .a-btn{transition:translate .3s,box-shadow .3s}
+  .a-btn:hover::after{transform:translateX(130%);transition:transform .85s cubic-bezier(.2,.7,.2,1)}
+  a:hover>svg[width="18"]{translate:5px 0}
+  .a-st:not(.k-stats):not(.k-gal)>*:not(.a-lift){transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0s),translate .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+  .a-st:not(.k-stats):not(.k-gal)>*:hover{translate:0 -6px;box-shadow:0 22px 44px -24px rgba(20,40,90,.4)}
+  .k-gal>figure>img{transition:scale .9s cubic-bezier(.2,.7,.2,1)}
+  .k-gal>figure:hover>img,.js-anim .k-gal>figure.in:hover>img{scale:1.07}
+  .k-burger:hover>span:last-child{width:18px !important;translate:0 0 !important}
+  .k-burger>span{transition:width .3s,translate .3s}
+}
+@media (max-width:980px){
+  header{position:sticky;top:0;z-index:45}
+  html{scroll-padding-top:72px}
+  .k-burger{display:flex !important}
+}
+@media (min-width:981px){.k-menu{display:none !important}}
+@media (max-width:640px){
+  :root{--s104:64px;--s96:60px;--s88:52px;--s72:44px;--s64:44px;--s56:28px}
+  header>.wrap{min-height:64px !important;gap:16px !important}
+  header>.wrap>a:first-child img{width:150px !important;height:29px !important}
+  .k-ctas>a{flex:1 1 100%;justify-content:center}
+  .k-sky{height:auto !important;display:flex;flex-direction:column}
+  .k-sky>svg{position:relative !important;order:2;height:290px !important}
+  .k-sky>.a-card-in{position:relative !important;inset:auto !important;max-width:none !important;margin:16px 16px 0;order:1}
+  .k-stats{grid-template-columns:1fr 1fr !important;column-gap:16px}
+  .k-stats>div{padding:20px 0 !important;border-left:0 !important;border-top:1px solid #DCE3EE}
+  .k-stats>div:nth-child(-n+2){border-top:0}
+  .k-stats>div:last-child{grid-column:1 / -1}
+  .k-stats>div>span:first-child{font-size:28px !important}
+  .k-prog>li{gap:12px !important;padding:10px 14px 10px 10px !important}
+  .k-prog>li>span:first-child{width:38px !important;height:38px !important}
+  .k-prog>li>span:nth-child(2){font-size:15px !important}
+  .k-prog>li>span:last-child{width:auto !important}
+  .k-prog>li>span:last-child>span{display:none}
+  .k-rail{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 12px;scroll-padding:0 20px;scrollbar-width:none}
+  .k-rail::-webkit-scrollbar{display:none}
+  .k-rail>*{flex:0 0 78%;scroll-snap-align:start}
+  .k-gal{grid-template-columns:1fr 1fr !important;grid-auto-rows:150px !important;gap:10px !important}
+  .k-gal>*{border-radius:18px !important;font-size:13px !important}
+  .k-gal>* svg[width="36"]{width:26px;height:26px}
+  .k-gal figcaption{font-size:13px !important;left:12px !important;bottom:10px !important}
+  .k-gal [style*="left:16px;top:16px"]{left:10px !important;top:10px !important;font-size:12px !important;padding:3px 8px !important}
+  .k-table thead{display:none}
+  .k-table,.k-table tbody,.k-table tr,.k-table th,.k-table td{display:block;width:auto !important;min-width:0 !important}
+  .k-table tr{padding:14px 18px}
+  .k-table th,.k-table td{padding:4px 0 !important}
+  .k-table td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:#8D9AAE;text-transform:uppercase;letter-spacing:.06em}
+  .k-table-wrap{overflow:visible !important}
+  footer nav{flex:1 1 40% !important}
+  footer{padding-bottom:calc(108px + env(safe-area-inset-bottom)) !important}
+  .a-ticker{padding:14px 0 !important}
+  .a-ticker-track{font-size:15px !important}
+  .k-dock{display:flex;bottom:calc(12px + env(safe-area-inset-bottom));transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .js .k-dock:not(.on){transform:translateY(150%);opacity:0;pointer-events:none}
+}
+@media (prefers-reduced-motion:reduce){.a-ticker-track{animation:none}.k-menu,.k-mi{transition:none !important}}
 </style>
 </helmet>
 <div style="min-height:100%;background:#FFFFFF">
@@ -141,20 +225,47 @@ button{cursor:pointer}
       <a href="kontakty.html" style="color:#1A1E25">Контакты</a>
     </nav>
     <div style="display:flex;align-items:center;gap:10px;margin-left:auto">
-      <a href="https://wa.me/77008917727" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" style="width:44px;height:44px;box-sizing:border-box;border:1px solid #DCE3EE;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#1A1E25">
+      <a href="https://wa.me/77008917727" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" class="hide-sm" style="width:44px;height:44px;box-sizing:border-box;border:1px solid #DCE3EE;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#1A1E25">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19.2z"></path><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.3-1.2 1.7.8-.4 1.6c-3.5.4-7.4-3.5-7-7l1.6-.4.8 1.7z"></path></svg>
       </a>
-      <a href="https://t.me/kazskyron" target="_blank" rel="noopener" aria-label="Написать в Telegram" style="width:44px;height:44px;box-sizing:border-box;border:1px solid #DCE3EE;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#1A1E25">
+      <a href="https://t.me/kazskyron" target="_blank" rel="noopener" aria-label="Написать в Telegram" class="hide-sm" style="width:44px;height:44px;box-sizing:border-box;border:1px solid #DCE3EE;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#1A1E25">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"></path><path d="M9 13l12-9"></path></svg>
       </a>
-      <a href="#contacts" class="hide-sm" style="height:44px;padding:0 22px;border-radius:12px;background:{{accent}};color:#FFFFFF;display:flex;align-items:center;font-weight:700;font-size:15px">Записаться</a>
+      <a href="#contacts" class="hide-sm a-btn" style="height:44px;padding:0 22px;border-radius:12px;background:{{accent}};color:#FFFFFF;display:flex;align-items:center;font-weight:700;font-size:15px">Записаться</a>
+      <button type="button" class="k-burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="k-menu" style="width:44px;height:44px;box-sizing:border-box;border:1px solid #DCE3EE;border-radius:12px;background:#FFFFFF;display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0"><span style="width:18px;height:2px;border-radius:2px;background:#1A1E25"></span><span style="width:18px;height:2px;border-radius:2px;background:#1A1E25"></span><span style="width:12px;height:2px;border-radius:2px;background:#1A1E25;align-self:center;translate:-3px 0"></span></button>
     </div>
   </div>
 </header>
 
+<!-- Меню на телефоне -->
+<div id="k-menu" class="k-menu" role="dialog" aria-modal="true" aria-label="Меню" style="position:fixed;inset:0;z-index:55;background:{{accent}};color:#FFFFFF;display:flex;flex-direction:column;overflow-y:auto">
+  <svg aria-hidden="true" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:45%;pointer-events:none"><g class="a-arcs" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5"><path d="M150 300a50 50 0 0 1 100 0"></path><path d="M110 300a90 90 0 0 1 180 0"></path><path d="M60 300a140 140 0 0 1 280 0"></path><path d="M0 300a200 200 0 0 1 400 0"></path><path d="M-70 300a270 270 0 0 1 540 0"></path></g><path d="M172 300a28 28 0 0 1 56 0z" fill="#FFC72C"></path></svg>
+  <div class="wrap" style="position:relative;width:100%;display:flex;align-items:center;justify-content:space-between;min-height:64px">
+    <img src="/_blob/47d230a1a51226431adedc6ca7b0a0b7" alt="KAZSKYRON" style="display:block;height:30px;width:157px;filter:brightness(0) invert(1)">
+    <button type="button" class="k-menu-close" aria-label="Закрыть меню" style="width:44px;height:44px;box-sizing:border-box;border:1px solid rgba(255,255,255,0.4);border-radius:12px;background:transparent;color:#FFFFFF;display:flex;align-items:center;justify-content:center;padding:0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  </div>
+  <nav class="wrap" aria-label="Меню" style="position:relative;width:100%;display:flex;flex-direction:column;padding-top:20px;padding-bottom:24px">
+    <a class="k-mi" href="index.html" style="--i:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.2);font-family:'Unbounded',sans-serif;font-size:26px;font-weight:500;color:#FFFFFF">Главная<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    <a class="k-mi" href="kurs.html" style="--i:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.2);font-family:'Unbounded',sans-serif;font-size:26px;font-weight:500;color:#FFFFFF">Курс БАС 1<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    <a class="k-mi" href="o-shkole.html" style="--i:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.2);font-family:'Unbounded',sans-serif;font-size:26px;font-weight:500;color:#FFFFFF">О школе<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    <a class="k-mi" aria-current="page" href="novosti.html" style="--i:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.2);font-family:'Unbounded',sans-serif;font-size:26px;font-weight:500;color:#FFFFFF">Новости<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    <a class="k-mi" href="galereya.html" style="--i:4;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.2);font-family:'Unbounded',sans-serif;font-size:26px;font-weight:500;color:#FFFFFF">Галерея<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    <a class="k-mi" href="kontakty.html" style="--i:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.2);font-family:'Unbounded',sans-serif;font-size:26px;font-weight:500;color:#FFFFFF">Контакты<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+  </nav>
+  <div class="wrap k-mi" style="--i:6;position:relative;width:100%;margin-top:auto;padding-bottom:32px;display:flex;flex-direction:column;gap:12px">
+    <a href="#contacts" style="height:56px;border-radius:14px;background:#FFFFFF;color:#1A1E25;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px">Записаться на курс<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    <div style="display:flex;gap:10px">
+      <a href="https://wa.me/77008917727" target="_blank" rel="noopener" style="flex:1;height:52px;border-radius:14px;border:1px solid rgba(255,255,255,0.45);color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19.2z"></path><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.3-1.2 1.7.8-.4 1.6c-3.5.4-7.4-3.5-7-7l1.6-.4.8 1.7z"></path></svg>WhatsApp</a>
+      <a href="https://t.me/kazskyron" target="_blank" rel="noopener" style="flex:1;height:52px;border-radius:14px;border:1px solid rgba(255,255,255,0.45);color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"></path><path d="M9 13l12-9"></path></svg>Telegram</a>
+    </div>
+    <p style="font-size:14px;line-height:1.6;color:#E3ECFF;text-align:center">+7 700 891 77 27 · kazskyron@gmail.com</p>
+  </div>
+</div>
+
+
 <!-- Первый экран страницы -->
-<section id="top" style="position:relative;overflow:hidden;background:#F1F5FC;padding:56px 0 96px">
-  <svg aria-hidden="true" width="640" height="320" viewBox="0 0 640 320" style="position:absolute;right:-80px;bottom:0"><g class="a-arcs" fill="none" stroke="{{accent}}" stroke-opacity="0.16" stroke-width="1.5"><path d="M250 320a70 70 0 0 1 140 0"></path><path d="M200 320a120 120 0 0 1 240 0"></path><path d="M140 320a180 180 0 0 1 360 0"></path><path d="M70 320a250 250 0 0 1 500 0"></path><path d="M-10 320a330 330 0 0 1 660 0"></path></g><path class="a-sun" d="M282 320a38 38 0 0 1 76 0z" fill="#FFC72C"></path></svg>
+<section id="top" style="position:relative;overflow:hidden;background:#F1F5FC;padding:var(--s56) 0 var(--s96)">
+  <svg aria-hidden="true" data-parallax="0.22" width="640" height="320" viewBox="0 0 640 320" style="position:absolute;right:-80px;bottom:0"><g class="a-arcs" fill="none" stroke="{{accent}}" stroke-opacity="0.16" stroke-width="1.5"><path d="M250 320a70 70 0 0 1 140 0"></path><path d="M200 320a120 120 0 0 1 240 0"></path><path d="M140 320a180 180 0 0 1 360 0"></path><path d="M70 320a250 250 0 0 1 500 0"></path><path d="M-10 320a330 330 0 0 1 660 0"></path></g><path class="a-sun" d="M282 320a38 38 0 0 1 76 0z" fill="#FFC72C"></path></svg>
   <div class="wrap a-hero" style="position:relative;display:flex;flex-direction:column;gap:22px">
     <nav aria-label="Вы здесь" style="font-size:14px;color:#4B5565"><a href="index.html" style="color:#4B5565">Главная</a><span aria-hidden="true" style="margin:0 8px">/</span><span aria-current="page" style="color:#1A1E25;font-weight:600">Новости</span></nav>
     <h1 style="font-size:48px;line-height:1.1">Новости</h1>
@@ -163,7 +274,7 @@ button{cursor:pointer}
 </section>
 
 <!-- Список новостей -->
-<section id="news" style="padding:96px 0 104px">
+<section id="news" style="padding:var(--s96) 0 var(--s104)">
   <div class="wrap a-sv" style="display:flex;flex-direction:column;gap:24px">
     <article id="n1" style="scroll-margin-top:72px;border:1px solid #DCE3EE;border-radius:28px;overflow:hidden;display:flex;flex-wrap:wrap;background:#FFFFFF">
       <div style="flex:1 1 300px;max-width:420px;min-height:260px;background:#E6EEFF;display:flex;align-items:center;justify-content:center;padding:32px;box-sizing:border-box"><svg aria-hidden="true" viewBox="0 0 220 130" style="width:86%;height:auto"><g fill="#8D9AAE" opacity=".55"><ellipse class="a-p" cx="38" cy="30" rx="32" ry="4"></ellipse><ellipse class="a-p" cx="182" cy="30" rx="32" ry="4"></ellipse><ellipse class="a-p" cx="56" cy="72" rx="34" ry="4.5"></ellipse><ellipse class="a-p" cx="164" cy="72" rx="34" ry="4.5"></ellipse></g><g stroke="#2B3038" stroke-width="7" stroke-linecap="round"><line x1="110" y1="60" x2="38" y2="40"></line><line x1="110" y1="60" x2="182" y2="40"></line><line x1="110" y1="66" x2="56" y2="84"></line><line x1="110" y1="66" x2="164" y2="84"></line></g><g fill="#2B3038"><rect x="32" y="31" width="12" height="13" rx="3"></rect><rect x="176" y="31" width="12" height="13" rx="3"></rect><rect x="50" y="73" width="12" height="14" rx="3"></rect><rect x="158" y="73" width="12" height="14" rx="3"></rect></g><path d="M82 52 Q110 38 138 52 L142 74 Q110 86 78 74Z" fill="#FFFFFF"></path><path d="M78 74 Q110 86 142 74 L141 78 Q110 90 79 78Z" fill="#2B3038" opacity=".35"></path><rect x="96" y="63" width="28" height="4" rx="2" fill="#1F6BFF"></rect><rect x="103" y="80" width="14" height="6" rx="2" fill="#2B3038"></rect><circle cx="110" cy="93" r="10" fill="#2B3038"></circle><circle cx="110" cy="94" r="5" fill="#15284D"></circle></svg></div>
@@ -172,7 +283,7 @@ button{cursor:pointer}
         <h2 style="font-family:'Unbounded',sans-serif;font-size:28px;line-height:1.25;font-weight:500;letter-spacing:-0.01em">Открыта запись в первую группу KAZSKYRON</h2>
         <p style="font-size:17px;line-height:1.6;color:#4B5565">Стартует первая онлайн-группа курса оператора БАС категории 1. Занятия 7 дней в Zoom или Google Meet, в группе до 16 человек. Стоимость 30 000 ₸. Старт <span style="background:#FFF0B8;color:#5A4300;border-radius:5px;padding:0 6px;font-weight:600;white-space:nowrap">дата</span>. Записаться можно через WhatsApp или на платформе Avtomektep.</p>
         <div style="display:flex;flex-wrap:wrap;gap:8px"><span style="padding:4px 10px;border-radius:8px;background:#E6EEFF;color:#1554D1;font-size:13px;font-weight:700">7 дней</span><span style="padding:4px 10px;border-radius:8px;background:#E6EEFF;color:#1554D1;font-size:13px;font-weight:700">до 16 человек</span><span style="padding:4px 10px;border-radius:8px;background:{{accent}};color:#FFFFFF;font-size:13px;font-weight:700">30 000 ₸</span></div>
-        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:4px"><a href="https://wa.me/77008917727" target="_blank" rel="noopener" style="height:56px;padding:0 28px;border-radius:14px;background:{{accent}};color:#FFFFFF;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px">Записаться в WhatsApp<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a href="kurs.html" style="height:56px;padding:0 24px;box-sizing:border-box;border-radius:14px;border:1px solid #C5D2E6;background:#FFFFFF;color:#1A1E25;display:inline-flex;align-items:center;font-weight:700;font-size:16px">О курсе</a></div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:4px"><a class="a-btn" href="https://wa.me/77008917727" target="_blank" rel="noopener" style="height:56px;padding:0 28px;border-radius:14px;background:{{accent}};color:#FFFFFF;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px">Записаться в WhatsApp<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a href="kurs.html" style="height:56px;padding:0 24px;box-sizing:border-box;border-radius:14px;border:1px solid #C5D2E6;background:#FFFFFF;color:#1A1E25;display:inline-flex;align-items:center;font-weight:700;font-size:16px">О курсе</a></div>
       </div>
     </article>
     <article id="n2" style="scroll-margin-top:72px;border:1px solid #DCE3EE;border-radius:28px;overflow:hidden;display:flex;flex-wrap:wrap;background:#FFFFFF">
@@ -199,7 +310,7 @@ button{cursor:pointer}
 </section>
 
 <!-- Заявка -->
-<section id="contacts" style="padding:0 0 104px">
+<section id="contacts" style="padding:0 0 var(--s104)">
   <div class="wrap">
     <div class="pad-lg a-pop" style="border-radius:32px;background:#E6EEFF;padding:64px;display:flex;flex-wrap:wrap;gap:48px 64px">
       <div class="a-rv" style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:20px">
@@ -239,7 +350,7 @@ button{cursor:pointer}
           <input id="k-consent" type="checkbox" style="width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:{{accent}}">
           <label for="k-consent" style="font-size:14px;line-height:1.5;color:#4B5565">Согласен на обработку персональных данных в соответствии с <a href="o-shkole.html#docs" style="color:{{accent}};text-decoration:underline">политикой конфиденциальности</a>.</label>
         </div>
-        <button type="button" id="k-send" style="height:56px;border:0;border-radius:14px;background:{{accent}};color:#FFFFFF;font-weight:700;font-size:16px">Отправить в WhatsApp</button>
+        <button class="a-btn" type="button" id="k-send" style="height:56px;border:0;border-radius:14px;background:{{accent}};color:#FFFFFF;font-weight:700;font-size:16px">Отправить в WhatsApp</button>
         <p id="k-form-msg" role="status" aria-live="polite" style="font-size:14px;line-height:1.5;color:#B42318;font-weight:600"></p>
         <p style="font-size:14px;line-height:1.5;color:#4B5565;text-align:center">Или напишите на <a href="mailto:kazskyron@gmail.com" style="color:{{accent}};font-weight:600">kazskyron@gmail.com</a></p>
       </form>
@@ -282,6 +393,12 @@ button{cursor:pointer}
     </div>
   </div>
 </footer>
+
+<!-- Панель с кнопками на телефоне -->
+<div class="k-dock" style="position:fixed;left:12px;right:12px;z-index:44;gap:8px;padding:8px;border-radius:18px;background:rgba(255,255,255,0.94);box-shadow:0 12px 32px -10px rgba(20,40,90,0.45)">
+  <a href="https://wa.me/77008917727" target="_blank" rel="noopener" style="flex:1;height:50px;border-radius:12px;background:#E7F7EE;color:#14803F;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19.2z"></path><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.3-1.2 1.7.8-.4 1.6c-3.5.4-7.4-3.5-7-7l1.6-.4.8 1.7z"></path></svg>WhatsApp</a>
+  <a href="#contacts" class="a-btn" style="flex:1.4;height:50px;border-radius:12px;background:{{accent}};color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px">Записаться</a>
+</div>
 
 </div>
 </x-dc>

@@ -1,15 +1,77 @@
-// Частые вопросы (раскрытие ответов) и форма «Заявка на консультацию»: выбор способа связи и отправка менеджеру в WhatsApp.
+// Частые вопросы, меню и панель с кнопками на телефоне, форма «Заявка на консультацию» (отправка менеджеру в WhatsApp).
+
+// --- Частые вопросы: плавно раскрываем ответ ---
 document.querySelectorAll('[data-faq-btn]').forEach((btn) => {
   const answer = btn.closest('h3').parentElement.querySelector('[data-faq-a]');
   const icon = btn.querySelector('svg');
   if (!answer) return;
   btn.addEventListener('click', () => {
-    const open = answer.hidden;
-    answer.hidden = !open;
+    const open = answer.dataset.open !== 'true';
+    answer.dataset.open = String(open);
     btn.setAttribute('aria-expanded', String(open));
     if (icon) icon.style.transform = `rotate(${open ? 45 : 0}deg)`;
   });
 });
+
+// --- Меню на телефоне ---
+const kMenu = (() => {
+  const menu = document.getElementById('k-menu');
+  const burger = document.querySelector('.k-burger');
+  if (!menu || !burger) return { isOpen: () => false };
+  const root = document.documentElement;
+  const close = menu.querySelector('.k-menu-close');
+  let open = false;
+  const set = (v, focusBack = true) => {
+    open = v;
+    menu.classList.toggle('open', v);
+    burger.setAttribute('aria-expanded', String(v));
+    root.style.overflow = v ? 'hidden' : '';
+    if (v) setTimeout(() => close.focus({ preventScroll: true }), 60);
+    else if (focusBack) burger.focus({ preventScroll: true });
+    document.dispatchEvent(new Event('k-menu'));
+  };
+  burger.addEventListener('click', () => set(true));
+  close.addEventListener('click', () => set(false));
+  document.addEventListener('keydown', (e) => {
+    if (!open) return;
+    if (e.key === 'Escape') set(false);
+    if (e.key === 'Tab') { // фокус не уходит из меню
+      const items = [...menu.querySelectorAll('a,button')];
+      const first = items[0]; const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  // ссылка в меню: закрываем его; переход делает anim.js (шторка) или браузер
+  menu.addEventListener('click', (e) => {
+    const a = e.target.closest('a');
+    if (!a || a.target === '_blank') return;
+    if (a.getAttribute('aria-current') === 'page') { e.preventDefault(); set(false, false); return; }
+    setTimeout(() => set(false, false), a.getAttribute('href').startsWith('#') ? 450 : 900);
+  });
+  window.addEventListener('resize', () => { if (open && window.innerWidth > 980) set(false, false); });
+  window.addEventListener('pageshow', (e) => { if (e.persisted && open) set(false, false); });
+  return { isOpen: () => open };
+})();
+
+// --- Панель «WhatsApp / Записаться» внизу экрана на телефоне ---
+(() => {
+  const dock = document.querySelector('.k-dock');
+  if (!dock) return;
+  const contacts = document.getElementById('contacts');
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const c = contacts && contacts.getBoundingClientRect();
+    const nearForm = c && c.top < window.innerHeight * 0.9 && c.bottom > 0;
+    dock.classList.toggle('on', window.scrollY > 420 && !nearForm && !kMenu.isOpen());
+  };
+  const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  document.addEventListener('k-menu', schedule);
+  update();
+})();
 
 (() => {
   const form = document.getElementById('k-form');

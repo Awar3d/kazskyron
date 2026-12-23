@@ -28,6 +28,73 @@
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   const watch = (scope) => scope.querySelectorAll(SEL).forEach((el) => { io.unobserve(el); io.observe(el); });
 
+  // --- Заголовок первого экрана: слова выезжают по одному ---
+  document.querySelectorAll('.a-hero>h1').forEach((h) => {
+    let i = 0;
+    const walk = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 1) { walk(n); return; }
+      if (n.nodeType !== 3) return;
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach((w) => {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { frag.append(w); return; }
+        const outer = document.createElement('span');
+        const inner = document.createElement('span');
+        outer.className = 'a-w';
+        inner.textContent = w;
+        inner.style.setProperty('--i', i++);
+        outer.append(inner);
+        frag.append(outer);
+      });
+      n.replaceWith(frag);
+    });
+    walk(h);
+    h.classList.add('a-split');
+  });
+
+  // --- Числа считаются от нуля, когда блок появляется на экране ---
+  const NUM = /(\d[\d\u00a0 ]*\d|\d)/;
+  const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+  const counters = [...document.querySelectorAll('.a-count')].map((el) => {
+    const parts = el.textContent.split(NUM);
+    const nums = parts.map((p, k) => (k % 2 ? parseInt(p.replace(/\D/g, ''), 10) : null));
+    if (!nums.some((n) => n >= 5)) return null;
+    const render = (t) => parts.map((p, k) => (k % 2 && nums[k] >= 5 ? fmt(Math.round(nums[k] * t)) : p)).join('');
+    el.textContent = render(0);
+    return { el, render, done: false };
+  }).filter(Boolean);
+  const countIo = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const c = counters.find((x) => x.el === e.target);
+      if (!e.isIntersecting || !c || c.done || (hold && hold.contains(c.el))) continue;
+      c.done = true;
+      countIo.unobserve(c.el);
+      const t0 = performance.now();
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / 1500);
+        c.el.textContent = c.render(1 - Math.pow(1 - k, 3));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+  }, { threshold: 0.6 });
+  const watchCounters = () => counters.forEach((c) => { if (!c.done) { countIo.unobserve(c.el); countIo.observe(c.el); } });
+  watchCounters();
+
+  // --- Параллакс: картинки первого экрана сдвигаются медленнее страницы ---
+  const layers = [...document.querySelectorAll('[data-parallax]')];
+  if (layers.length) {
+    let raf = 0;
+    const move = () => {
+      raf = 0;
+      const y = window.scrollY;
+      if (y > window.innerHeight * 1.6) return;
+      layers.forEach((el) => { el.style.translate = `0 ${(y * parseFloat(el.dataset.parallax)).toFixed(1)}px`; });
+    };
+    window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(move); }, { passive: true });
+    move();
+  }
+
   const curtain = document.querySelector('.a-curtain');
   if (!curtain) { root.classList.remove('kz-arrive'); watch(document); return; }
   const text = curtain.querySelector('.a-curtain-text');
@@ -75,6 +142,7 @@
       await wait(140);
       hold = null;
       watch(document);
+      watchCounters();
     })();
   }
   document.querySelectorAll(SEL).forEach((el) => io.observe(el));
@@ -87,6 +155,7 @@
     text.style.opacity = '0';
     reset();
     watch(document);
+    watchCounters();
   });
 
   function labels(target) {
@@ -115,7 +184,10 @@
     hold = target;
     root.classList.add('a-instant');
     target.querySelectorAll(SEL).forEach((el) => el.classList.remove('in'));
-    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY, behavior: 'instant' });
+    // на телефоне шапка закреплена — отступаем на её высоту
+    const header = document.querySelector('header');
+    const offset = header && getComputedStyle(header).position === 'sticky' ? header.offsetHeight - 8 : 0;
+    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: 'instant' });
     void root.offsetHeight;
     root.classList.remove('a-instant');
     if (location.hash !== hash) history.pushState(null, '', hash);
@@ -126,6 +198,7 @@
     await wait(140);
     hold = null;
     watch(target);
+    watchCounters();
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
     target.focus({ preventScroll: true });
   }

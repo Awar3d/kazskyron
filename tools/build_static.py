@@ -22,8 +22,8 @@ ACCENT = "#1F6BFF"
 
 # (исходник макета, страница сайта, заголовок вкладки, фрагмент середины, высота доски)
 PAGES = [
-    ("Main.dc.html", "index.html", "KAZSKYRON — главная", None, 7950),
-    ("Kurs.dc.html", "kurs.html", "KAZSKYRON — курс БАС 1", "kurs.html", 6300),
+    ("Main.dc.html", "index.html", "KAZSKYRON — главная", None, 8050),
+    ("Kurs.dc.html", "kurs.html", "KAZSKYRON — курс БАС 1", "kurs.html", 6380),
     ("Shkola.dc.html", "o-shkole.html", "KAZSKYRON — о школе", "o-shkole.html", 4700),
     ("Novosti.dc.html", "novosti.html", "KAZSKYRON — новости", "novosti.html", 3800),
     ("Galereya.dc.html", "galereya.html", "KAZSKYRON — галерея", "galereya.html", 3300),
@@ -47,7 +47,7 @@ NAV_ACTIVE = ('<a href="{href}" aria-current="page" style="color:{{{{accent}}}};
 def generate_sources():
     """Пишет design/source/<Страница>.dc.html: шапка/заявка/подвал с главной + середина страницы."""
     main = (SOURCE / "Main.dc.html").read_text(encoding="utf-8")
-    cut_top = main.index("</header>\n") + len("</header>\n")
+    cut_top = main.index("<!-- Первый экран -->")  # шапка и меню на телефоне
     cut_bottom = main.index("\n<!-- Заявка -->")
     top, bottom = main[:cut_top], main[cut_bottom:]
     main_title = re.search(r"<title>(.*?)</title>", main).group(1)
@@ -60,6 +60,11 @@ def generate_sources():
         link = NAV_LINK.format(href=out_name)
         assert page_top.count(link) == 1, (out_name, "нет пункта меню")
         page_top = page_top.replace(link, NAV_ACTIVE.format(href=out_name))
+        # меню на телефоне: отметить текущую страницу
+        page_top = page_top.replace('<a class="k-mi" aria-current="page" href="index.html"', '<a class="k-mi" href="index.html"')
+        menu_link = f'<a class="k-mi" href="{out_name}"'
+        assert page_top.count(menu_link) == 1, (out_name, "нет пункта в меню на телефоне")
+        page_top = page_top.replace(menu_link, f'<a class="k-mi" aria-current="page" href="{out_name}"')
         page_bottom = bottom.replace(main_preview, f'"$preview":{{"width":1440,"height":{height}}}')
         (SOURCE / src_name).write_text(page_top + "\n" + body.rstrip("\n") + "\n" + page_bottom, encoding="utf-8")
 
@@ -80,7 +85,7 @@ def values():
 
 
 HEAD_SCRIPT = (
-    "<script>(function(){var r=document.documentElement;"
+    "<script>(function(){var r=document.documentElement;r.classList.add('js');"
     "if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;"
     "r.classList.add('js-anim');"
     "try{var v=sessionStorage.getItem('kz-arrive');if(v){sessionStorage.removeItem('kz-arrive');window.__kzArrive=JSON.parse(v);r.classList.add('kz-arrive')}}catch(e){}"
@@ -97,10 +102,10 @@ def build(src_name: str, inline: bool) -> str:
     vals = values()
     src = (SOURCE / src_name).read_text(encoding="utf-8")
     if not inline:
-        # FAQ на сайте: все ответы в разметке, закрытые скрыты, переключает assets/ui.js
+        # FAQ на сайте: все ответы в разметке, закрытые свёрнуты, переключает assets/ui.js
         src = re.sub(
             r'<sc-if value="\{\{\s*f(\d+)\s*\}\}"[^>]*>(.*?)</sc-if>',
-            lambda m: f'<div data-faq-a="{m.group(1)}"{"" if vals["f" + m.group(1)] == "true" else " hidden"}>{m.group(2)}</div>',
+            lambda m: f'<div data-faq-a="{m.group(1)}" class="k-faq-a" data-open="{vals["f" + m.group(1)]}"><div>{m.group(2)}</div></div>',
             src,
             flags=re.S,
         )

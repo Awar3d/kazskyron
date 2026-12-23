@@ -1,4 +1,16 @@
-// Форма «Заявка на консультацию»: выбор способа связи и отправка менеджеру в WhatsApp.
+// Частые вопросы (раскрытие ответов) и форма «Заявка на консультацию»: выбор способа связи и отправка менеджеру в WhatsApp.
+document.querySelectorAll('[data-faq-btn]').forEach((btn) => {
+  const answer = btn.closest('h3').parentElement.querySelector('[data-faq-a]');
+  const icon = btn.querySelector('svg');
+  if (!answer) return;
+  btn.addEventListener('click', () => {
+    const open = answer.hidden;
+    answer.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    if (icon) icon.style.transform = `rotate(${open ? 45 : 0}deg)`;
+  });
+});
+
 (() => {
   const form = document.getElementById('k-form');
   if (!form) return;

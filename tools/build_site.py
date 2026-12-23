@@ -7,8 +7,14 @@
 Стили: assets/site.css (из макета), assets/motion.css (анимации, меню и панель на телефоне).
 Скрипты: assets/anim.js (появление блоков, шторка между страницами), assets/ui.js (меню, вопросы, форма и т. п.).
 
+Языки: русский — в корне, казахский — в kz/, английский — в en/. Исходники страниц на русском;
+переводы — design/v2/i18n/kz.json и en.json: русский текст (как в исходнике, пробелы схлопнуты) → перевод.
+Переводятся тексты между тегами и атрибуты alt, aria-label, title, placeholder, data-label, content.
+Блок с data-i18n="ключ" заменяется целиком по ключу «#ключ» (заголовки с <br> и <em>).
+Если для какого-то русского текста нет перевода, сборка остановится и покажет его.
+
 Запуск из корня репозитория:
-    python3 tools/build_site.py           # пишет index.html, kurs.html … в корень (их отдаёт GitHub Pages)
+    python3 tools/build_site.py           # пишет index.html, kurs.html … в корень, kz/ и en/ (их отдаёт GitHub Pages)
     python3 tools/build_site.py --boards  # ещё и build/boards/*.dc.html + canvas.json — доски макета на claude.ai
                                           # (статичный вид без скриптов, шрифты и картинки внутри файла)
 """
@@ -24,6 +30,11 @@ PAGES_DIR = ROOT / "design" / "v2" / "pages"
 PARTS = ROOT / "design" / "v2" / "partials"
 
 PAGES = ["index.html", "kurs.html", "o-shkole.html", "novosti.html", "galereya.html", "kontakty.html"]
+
+# (код папки и кнопки, lang у <html>, папка, название языка)
+LANGS = [("ru", "ru", "", "Русский"), ("kz", "kk", "kz/", "Қазақша"), ("en", "en", "en/", "English")]
+I18N = ROOT / "design" / "v2" / "i18n"
+CYR = re.compile("[А-Яа-яЁё]")
 
 ENDCAP = (
     '<aside class="endcap"><div class="wrap"><h2 class="a-words">Готовы начать обучение?</h2>'
@@ -41,7 +52,7 @@ HEAD_SCRIPT = (
 )
 
 HEAD = """<!DOCTYPE html>
-<html lang="ru">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -49,6 +60,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="description" content="{description}">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0D1924">
+{alternates}
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/unbounded-500-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-500-cyr.woff2" as="font" type="font/woff2" crossorigin>
@@ -71,7 +83,53 @@ def part(name: str) -> str:
     return (PARTS / name).read_text(encoding="utf-8").strip("\n")
 
 
-def build(page: str) -> str:
+def lang_links(page: str, code: str, label: str) -> str:
+    """Переключатель RU / KZ / EN: ссылки на эту же страницу на других языках. Вставляется после перевода."""
+    up = "" if code == "ru" else "../"
+    links = []
+    for c, lang, folder, name in LANGS:
+        cur = ' aria-current="true"' if c == code else ""
+        links.append(f'<a href="{up}{folder}{page}" hreflang="{lang}" lang="{lang}" title="{name}"{cur}>{c.upper()}</a>')
+    return f'<div class="langs" role="group" aria-label="{label}">' + "".join(links) + "</div>"
+
+
+def translate(html: str, table: dict, missing: set) -> str:
+    """Русские тексты и атрибуты → перевод из таблицы. Ненайденные складываются в missing."""
+    keep = []
+
+    def block(m):
+        keep.append(m.group(1) + table["#" + m.group(3)] + m.group(5))
+        return f"\0{len(keep) - 1}\0"
+
+    html = re.sub(r'(<(\w+)[^>]*\bdata-i18n="([\w-]+)"[^>]*>)(.*?)(</\2>)', block, html, flags=re.S)
+
+    def text(m):
+        raw = m.group(1)
+        key = re.sub(r"\s+", " ", raw).strip()
+        if not CYR.search(key):
+            return m.group(0)
+        if key not in table:
+            missing.add(key)
+            return m.group(0)
+        lead, trail = raw[: len(raw) - len(raw.lstrip())], raw[len(raw.rstrip()):]
+        return f">{lead}{table[key]}{trail}<"
+
+    html = re.sub(r">([^<]+)<", text, html)
+
+    def attr(m):
+        value = m.group(2)
+        if not CYR.search(value):
+            return m.group(0)
+        if value not in table:
+            missing.add(value)
+            return m.group(0)
+        return f'{m.group(1)}="{table[value]}"'
+
+    html = re.sub(r'\b(alt|aria-label|title|placeholder|data-label|content)="([^"]*)"', attr, html)
+    return re.sub("\0(\\d+)\0", lambda m: keep[int(m.group(1))], html)
+
+
+def build(page: str, code: str = "ru", missing: "set | None" = None) -> str:
     src = (PAGES_DIR / page).read_text(encoding="utf-8")
     meta = dict(re.findall(r"<!-- (title|description): (.*?) -->\n", src))
     body = re.sub(r"<!-- (title|description): .*? -->\n", "", src).strip("\n")
@@ -83,7 +141,14 @@ def build(page: str) -> str:
     assert header.count(link) == 1, (page, "нет пункта в меню")
     header = header.replace(link, f'<a href="{page}" aria-current="page">')
 
+    up = "" if code == "ru" else "../"
+    lang = next(l for c, l, _f, _n in LANGS if c == code)
+    alternates = "\n".join(
+        f'<link rel="alternate" hreflang="{l}" href="{up}{f}{page}">' for _c, l, f, _n in LANGS
+    )
     head = HEAD.format(
+        lang=lang,
+        alternates=alternates,
         title=meta["title"],
         description=meta["description"],
         site_css=versioned("assets/site.css"),
@@ -93,6 +158,13 @@ def build(page: str) -> str:
         head_script=HEAD_SCRIPT,
     )
     html = "\n".join([head + part("sprite.html"), header, body, part("footer.html"), "</body>\n</html>\n"])
+    label = "Язык сайта"
+    if code != "ru":
+        table = json.loads((I18N / f"{code}.json").read_text(encoding="utf-8"))
+        html = translate(html, table, missing if missing is not None else set())
+        html = re.sub(r'\b(src|href)="assets/', rf'\1="{up}assets/', html)
+        label = table[label]
+    html = html.replace("{{langs}}", lang_links(page, code, label))
     assert "{{" not in html, page
     return html
 
@@ -144,9 +216,14 @@ def canvas() -> str:
 
 
 if __name__ == "__main__":
-    for page in PAGES:
-        (ROOT / page).write_text(build(page), encoding="utf-8")
-        print(page)
+    missing = set()
+    for code, _lang, folder, _name in LANGS:
+        (ROOT / folder).mkdir(exist_ok=True)
+        for page in PAGES:
+            (ROOT / folder / page).write_text(build(page, code, missing), encoding="utf-8")
+            print(folder + page)
+    if missing:
+        sys.exit("Нет перевода для:\n" + "\n".join(sorted(missing)))
     if "--boards" in sys.argv:
         out = ROOT / "build" / "boards"
         out.mkdir(parents=True, exist_ok=True)

@@ -7,15 +7,18 @@
   window.__animReady = true;
 
   const SEL = '.a-rv,.a-st>*,.a-words,.a-hero,.a-mask,.a-tilt,.a-meter';
-  const PAGES = {
-    '': 'Школа операторов БАС',
-    'index.html': 'Школа операторов БАС',
-    'kurs.html': 'Курс оператора БАС категории 1',
-    'o-shkole.html': 'О школе',
-    'novosti.html': 'Новости',
-    'galereya.html': 'Галерея',
-    'kontakty.html': 'Контакты',
+  // Подписи шторки по языкам (lang у <html>: ru, kk, en)
+  const NAMES = {
+    ru: ['Школа операторов БАС', 'Курс оператора БАС категории 1', 'О школе', 'Новости', 'Галерея', 'Контакты'],
+    kk: ['ҰАЖ операторлары мектебі', '1-санатты ҰАЖ операторы курсы', 'Мектеп туралы', 'Жаңалықтар', 'Галерея', 'Байланыс'],
+    en: ['UAS operator school', 'Category 1 UAS operator course', 'About the school', 'News', 'Gallery', 'Contacts'],
   };
+  const FILES = ['index.html', 'kurs.html', 'o-shkole.html', 'novosti.html', 'galereya.html', 'kontakty.html'];
+  const pagesFor = (lang) => {
+    const n = NAMES[lang] || NAMES.ru;
+    return Object.fromEntries([['', n[0]], ...FILES.map((f, i) => [f, n[i]])]);
+  };
+  const PAGES = pagesFor(root.lang);
   const page = (path) => path.slice(path.lastIndexOf('/') + 1);
   const dir = (path) => path.slice(0, path.lastIndexOf('/'));
   const samePath = (a, b) => dir(a) === dir(b) && page(a).replace('index.html', '') === page(b).replace('index.html', '');
@@ -221,7 +224,7 @@
   });
 
   function labels(target) {
-    if (target.id === 'top') return ['KAZSKYRON', PAGES[page(location.pathname)] || 'Школа операторов БАС'];
+    if (target.id === 'top') return ['KAZSKYRON', PAGES[page(location.pathname)] || PAGES['']];
     const eyebrow = target.querySelector('.eyebrow');
     const h = target.querySelector('h2');
     return [eyebrow ? eyebrow.textContent.trim() : 'KAZSKYRON', h ? h.textContent.trim() : ''];
@@ -265,9 +268,9 @@
   }
 
   // --- Переход на другую страницу: шторка закрывает экран, дрон долетает до середины ---
-  async function leave(url) {
+  async function leave(url, lang) {
     busy = true;
-    const label = ['KAZSKYRON', PAGES[page(url.pathname)] || 'KAZSKYRON'];
+    const label = ['KAZSKYRON', pagesFor(lang || root.lang)[page(url.pathname)] || 'KAZSKYRON'];
     [kicker.textContent, title.textContent] = label;
     cover();
     text.animate([{ opacity: 0, transform: 'translateY(30px)' }, { opacity: 1, transform: 'none' }],
@@ -297,6 +300,6 @@
     }
     if (!(page(url.pathname) in PAGES)) return;
     ev.preventDefault();
-    if (!busy) leave(url);
+    if (!busy) leave(url, a.hreflang);
   });
 })();

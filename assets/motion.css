@@ -47,10 +47,21 @@ img{max-width:100%}
 
 /* Меню на компьютере: подчёркивание выезжает */
 @media(min-width:981px){
+ nav.main>a{white-space:nowrap}
  nav.main>a:after{content:"";position:absolute;bottom:0;left:4px;right:4px;height:2px;background:var(--hud);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
  nav.main>a:hover:after,nav.main>a[aria-current=page]:after{transform:scaleX(1);transform-origin:left}
 }
 .nav-extra{display:none}
+
+/* Переключатель языка RU / KZ / EN */
+.langs{display:flex;align-items:center;flex:none;font:700 12px/1 Manrope,sans-serif;letter-spacing:.1em}
+.langs a{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:36px;padding:0 6px;color:var(--mut);text-decoration:none;transition:color .25s}
+.langs a+a:before{content:"";position:absolute;left:0;top:50%;width:1px;height:10px;margin-top:-5px;background:var(--line)}
+.langs a:hover{color:var(--ink)}
+.langs a[aria-current=true]{color:var(--hud)}
+.langs a:focus-visible{outline:2px solid var(--hud);outline-offset:-2px}
+.filters:lang(kk):after{content:'Кадр саны: 'attr(data-total)}
+.filters:lang(en):after{content:'Items: 'attr(data-total)}
 
 /* Кнопка меню: две линии → крестик */
 #burger{position:relative;color:var(--ink);background:none;border-color:var(--soft)}
@@ -78,6 +89,11 @@ img{max-width:100%}
  nav.main .nav-ways a{display:flex;align-items:center;gap:12px;padding:8px 0;font:600 16px Manrope,sans-serif;color:var(--ink)}
  .nav-ways .ic{color:var(--hud);width:20px;height:20px}
  .nav-extra .grave{margin:0;font-size:11px;color:var(--mut)}
+ .hd>.langs{display:none}
+ nav.main .langs{gap:8px;font-size:14px}
+ nav.main .langs a{flex:1;min-height:46px;padding:0;border:1px solid var(--line);border-radius:4px;color:var(--mut);background:none}
+ nav.main .langs a+a:before{display:none}
+ nav.main .langs a[aria-current=true]{color:var(--hud);border-color:var(--hud)}
  html.menu-open{overflow:hidden}
 }
 

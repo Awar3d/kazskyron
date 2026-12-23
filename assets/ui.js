@@ -7,6 +7,43 @@
   const root = document.documentElement;
   const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const WA = '77008917727';
+  // Тексты по языку страницы (lang у <html>: ru, kk, en)
+  const T = {
+    ru: {
+      menuOpen: 'Открыть меню', menuClose: 'Закрыть меню',
+      modsOpen: 'Раскрыть все модули ＋', modsClose: 'Свернуть модули −',
+      read: 'Читать →', fold: 'Свернуть ↑', zoom: 'Увеличить',
+      name: 'Напишите, как к вам обращаться.',
+      phone: 'Укажите телефон или номер WhatsApp: 10–15 цифр, можно с плюсом.',
+      ok: 'Отметьте согласие на обработку персональных данных.',
+      check: 'Проверьте поля формы.',
+      wa: ['Заявка с сайта KAZSKYRON', 'Имя', 'Телефон', 'Как удобнее связаться', 'Вопрос'],
+      sent: 'Открываем WhatsApp с готовой заявкой — осталось нажать «Отправить». Не открылся? Напишите на',
+    },
+    kk: {
+      menuOpen: 'Мәзірді ашу', menuClose: 'Мәзірді жабу',
+      modsOpen: 'Барлық модульдерді ашу ＋', modsClose: 'Модульдерді жабу −',
+      read: 'Оқу →', fold: 'Жабу ↑', zoom: 'Үлкейту',
+      name: 'Сізге қалай жүгінуге болатынын жазыңыз.',
+      phone: 'Телефон немесе WhatsApp нөмірін көрсетіңіз: 10–15 цифр, басында плюс болуы мүмкін.',
+      ok: 'Дербес деректерді өңдеуге келісіміңізді белгілеңіз.',
+      check: 'Форма өрістерін тексеріңіз.',
+      wa: ['KAZSKYRON сайтынан өтінім', 'Аты', 'Телефон', 'Қалай байланысқан ыңғайлы', 'Сұрақ'],
+      sent: 'Дайын өтініммен WhatsApp ашылуда — «Жіберу» түймесін басу ғана қалды. Ашылмады ма? Мына поштаға жазыңыз:',
+    },
+    en: {
+      menuOpen: 'Open menu', menuClose: 'Close menu',
+      modsOpen: 'Expand all modules ＋', modsClose: 'Collapse modules −',
+      read: 'Read →', fold: 'Collapse ↑', zoom: 'Enlarge',
+      name: 'Please tell us your name.',
+      phone: 'Enter your phone or WhatsApp number: 10–15 digits, a leading plus is fine.',
+      ok: 'Please tick the box to agree to the processing of personal data.',
+      check: 'Please check the form fields.',
+      wa: ['Request from the KAZSKYRON website', 'Name', 'Phone', 'Preferred contact method', 'Question'],
+      sent: 'Opening WhatsApp with your request ready — just press “Send”. Didn’t open? Write to',
+    },
+  };
+  const L = T[root.lang] || T.ru;
 
   // --- Меню на телефоне ---
   const nav = $('#nav');
@@ -18,7 +55,7 @@
     nav.classList.toggle('open', open);
     root.classList.toggle('menu-open', open);
     burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    burger.setAttribute('aria-label', open ? L.menuClose : L.menuOpen);
     if (open) setTimeout(() => { const a = $('a', nav); if (a) a.focus({ preventScroll: true }); }, 80);
     else if (focusBack) burger.focus({ preventScroll: true });
     document.dispatchEvent(new Event('k-menu'));
@@ -96,7 +133,7 @@
     const state = () => {
       const open = items.every((d) => d._target ?? d.open);
       btn.setAttribute('aria-expanded', String(open));
-      btn.textContent = open ? 'Свернуть модули −' : 'Раскрыть все модули ＋';
+      btn.textContent = open ? L.modsClose : L.modsOpen;
     };
     btn.addEventListener('click', () => {
       const target = btn.getAttribute('aria-expanded') === 'false';
@@ -108,7 +145,7 @@
 
   // Новости: «Читать →» / «Свернуть ↑»
   $$('.news article details').forEach((d) => {
-    d.addEventListener('toggle', () => { $('summary', d).textContent = d.open ? 'Свернуть ↑' : 'Читать →'; });
+    d.addEventListener('toggle', () => { $('summary', d).textContent = d.open ? L.fold : L.read; });
   });
 
   // --- Типы БАС: прокрутка стрелками и клавишами ---
@@ -160,7 +197,7 @@
     $$('.certimg').forEach((pic) => {
       pic.tabIndex = 0;
       pic.setAttribute('role', 'button');
-      pic.setAttribute('aria-label', `Увеличить: ${pic.alt}`);
+      pic.setAttribute('aria-label', `${L.zoom}: ${pic.alt}`);
       const open = () => { const img = $('img', zoom); img.src = pic.src; img.alt = pic.alt; zoom.showModal(); };
       pic.addEventListener('click', open);
       pic.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
@@ -183,24 +220,20 @@
       e.preventDefault();
       const bad = $$('input,select,textarea', form).find((el) => !el.checkValidity());
       if (bad) {
-        const msg = {
-          'f-name': 'Напишите, как к вам обращаться.',
-          'f-phone': 'Укажите телефон или номер WhatsApp: 10–15 цифр, можно с плюсом.',
-          'f-ok': 'Отметьте согласие на обработку персональных данных.',
-        }[bad.id] || 'Проверьте поля формы.';
+        const msg = { 'f-name': L.name, 'f-phone': L.phone, 'f-ok': L.ok }[bad.id] || L.check;
         say(msg);
         bad.focus();
         return;
       }
       const text = [
-        'Заявка с сайта KAZSKYRON',
-        `Имя: ${$('#f-name').value.trim()}`,
-        `Телефон: ${phone.value.trim()}`,
-        `Как удобнее связаться: ${$('#f-way').value}`,
-        $('#f-msg').value.trim() && `Вопрос: ${$('#f-msg').value.trim()}`,
+        L.wa[0],
+        `${L.wa[1]}: ${$('#f-name').value.trim()}`,
+        `${L.wa[2]}: ${phone.value.trim()}`,
+        `${L.wa[3]}: ${$('#f-way').value}`,
+        $('#f-msg').value.trim() && `${L.wa[4]}: ${$('#f-msg').value.trim()}`,
       ].filter(Boolean).join('\n');
       window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-      say('Открываем WhatsApp с готовой заявкой — осталось нажать «Отправить». Не открылся? Напишите на <a href="mailto:kazskyron@gmail.com">kazskyron@gmail.com</a>.');
+      say(`${L.sent} <a href="mailto:kazskyron@gmail.com">kazskyron@gmail.com</a>.`);
     });
   }
 })();

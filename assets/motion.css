@@ -1,0 +1,189 @@
+/* KAZSKYRON: анимации, меню и панель на телефоне, правки поверх site.css (вид из макета клиента). */
+:root{--ease:cubic-bezier(.2,.75,.2,1);--ease-io:cubic-bezier(.7,0,.25,1)}
+[id]{scroll-margin-top:96px}
+.skip{position:absolute;left:12px;top:-80px;z-index:60;background:var(--hud);color:#0D1924;padding:10px 14px;border-radius:3px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--hud);outline-offset:3px}
+.hd .logo img{width:auto}
+img{max-width:100%}
+.certimg,.story img{width:100%;height:auto}
+::selection{background:#dab57f55;color:#fff}
+
+/* Первый экран: подзаголовок */
+.cover .lead{color:#e3e6e5;max-width:34ch;margin:-14px 0 34px;font-size:clamp(16px,1.3vw,20px);line-height:1.55}
+.cover>img{transform-origin:65% 45%}
+
+/* Иллюстрации дронов (вместо временных фото из интернета) */
+.art{position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 62%,#dab57f24,transparent 60%),linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px),var(--bg2);background-size:auto,28px 28px,28px 28px,auto}
+.alt .art{background-color:var(--bg)}
+.art:after{content:"";position:absolute;inset:14px;pointer-events:none;--m:linear-gradient(#ffffff59 0 0);background:var(--m) left top,var(--m) left top,var(--m) right top,var(--m) right top,var(--m) left bottom,var(--m) left bottom,var(--m) right bottom,var(--m) right bottom;background-size:14px 1px,1px 14px;background-repeat:no-repeat;opacity:.7}
+.art svg{width:62%;height:auto;max-height:84%;overflow:visible;filter:drop-shadow(0 22px 16px #0007);transition:scale .6s var(--ease)}
+.type .pic.art{aspect-ratio:3/2}
+.news .cov.art{aspect-ratio:16/9;padding:0}
+.news .cov.art svg{height:auto;width:52%}
+.gal figure .art{border-radius:0}
+:is(.type,.news article,.gal figure):hover .art svg{scale:1.07}
+.gal figure{transition:opacity .35s,scale .35s var(--ease)}
+.gal figure.out{opacity:0;scale:.94}
+
+/* Сертификат: увеличение по клику */
+.certimg{cursor:zoom-in;transition:transform .25s,box-shadow .4s}
+#zoom[open]{animation:zoomIn .4s var(--ease)}
+#zoom[open]::backdrop{animation:fadeIn .4s ease}
+@keyframes zoomIn{from{opacity:0;transform:scale(.92) translateY(14px)}}
+@keyframes fadeIn{from{opacity:0}}
+
+/* Кнопки */
+.btn,.cover .action,.atlas .action,.dock-go{position:relative;overflow:hidden}
+.btn:not(.o)::after,.cover .action::after,.atlas .action::after,.dock-go::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff8c 50%,transparent 65%);transform:translateX(-110%);transition:transform .8s var(--ease);pointer-events:none}
+@media(hover:hover){
+ .btn:not(.o):hover::after,.cover .action:hover::after,.atlas .action:hover::after{transform:translateX(110%)}
+ .btn.o:hover{border-color:var(--hud);color:var(--hud)}
+ .way:hover .ic{transform:scale(1.15) rotate(-6deg)}
+ .lesson summary:hover .t,.faq summary:hover{color:var(--hud)}
+}
+.way .ic{transition:transform .35s var(--ease)}
+.lesson summary .t{transition:color .25s}
+
+/* Меню на компьютере: подчёркивание выезжает */
+@media(min-width:981px){
+ nav.main>a:after{content:"";position:absolute;bottom:0;left:4px;right:4px;height:2px;background:var(--hud);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+ nav.main>a:hover:after,nav.main>a[aria-current=page]:after{transform:scaleX(1);transform-origin:left}
+}
+.nav-extra{display:none}
+
+/* Кнопка меню: две линии → крестик */
+#burger{position:relative;color:var(--ink);background:none;border-color:var(--soft)}
+#burger i{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:currentColor;transition:top .4s var(--ease-io),transform .4s var(--ease-io)}
+#burger i:first-child{top:16px}
+#burger i:last-child{top:25px}
+#burger[aria-expanded=true] i{top:20.5px}
+#burger[aria-expanded=true] i:first-child{transform:rotate(45deg)}
+#burger[aria-expanded=true] i:last-child{transform:rotate(-45deg)}
+
+/* Меню на телефоне: на весь экран, раскрывается кругом от кнопки */
+@media(max-width:980px){
+ header{backdrop-filter:none;-webkit-backdrop-filter:none}
+ nav.main{display:flex;position:fixed;left:0;right:0;top:68px;bottom:0;height:auto;flex-direction:column;gap:0;margin:0;padding:8px var(--gutter) calc(28px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 100% 0,#dab57f14,transparent 55%),var(--bg);border:0;overflow-y:auto;overscroll-behavior:contain;z-index:19;counter-reset:nav;visibility:hidden;clip-path:circle(0 at calc(100% - var(--gutter) - 22px) -34px);transition:clip-path .55s var(--ease-io),visibility 0s linear .55s}
+ nav.main.open{visibility:visible;clip-path:circle(160vmax at calc(100% - var(--gutter) - 22px) -34px);transition:clip-path .75s var(--ease-io),visibility 0s}
+ nav.main>a{display:flex;align-items:baseline;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);font:500 clamp(23px,6.6vw,38px)/1.15 Unbounded,sans-serif;letter-spacing:-.045em;color:var(--ink);opacity:0;transform:translateY(26px);transition:opacity .35s,transform .5s var(--ease)}
+ nav.main>a:before{content:counter(nav,decimal-leading-zero);counter-increment:nav;font:600 11px/1 Manrope,sans-serif;letter-spacing:.12em;color:var(--hud);width:24px;flex:none}
+ nav.main>a[aria-current=page]{color:var(--hud)}
+ nav.main>a[aria-current=page]:after{display:none}
+ nav.main.open>a{opacity:1;transform:none;transition-delay:calc(.16s + var(--i,0)*.055s)}
+ .nav-extra{display:grid;gap:18px;margin-top:auto;padding-top:30px;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .5s var(--ease)}
+ nav.main.open .nav-extra{opacity:1;transform:none;transition-delay:.5s}
+ nav.main .nav-extra .btn{width:100%;color:#0D1924;font-size:16px;padding:0 20px}
+ .nav-ways{display:grid;gap:4px}
+ nav.main .nav-ways a{display:flex;align-items:center;gap:12px;padding:8px 0;font:600 16px Manrope,sans-serif;color:var(--ink)}
+ .nav-ways .ic{color:var(--hud);width:20px;height:20px}
+ .nav-extra .grave{margin:0;font-size:11px;color:var(--mut)}
+ html.menu-open{overflow:hidden}
+}
+
+/* Панель «WhatsApp / Записаться» внизу экрана на телефоне */
+.dock{display:none}
+@media(max-width:600px){
+ .fab{display:none}
+ .dock{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:25;padding:7px;border-radius:7px;background:color-mix(in srgb,#08121a 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #ffffff1f;box-shadow:0 18px 40px -14px #000c;transform:translateY(calc(100% + 30px));transition:transform .55s var(--ease-io)}
+ .dock.on{transform:none}
+ .dock a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:4px;font:700 15px Manrope,sans-serif;text-decoration:none}
+ .dock-wa{color:var(--ink);border:1px solid #ffffff26}
+ .dock-wa .ic{color:#41d07c;width:20px;height:20px}
+ .dock-go{background:var(--hud);color:#0D1924}
+ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+
+/* Полоса прокрутки под шапкой — запасной вариант для браузеров без animation-timeline */
+@supports not (animation-timeline:scroll()){
+ header:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--hud);transform-origin:left;transform:scaleX(var(--sp,0))}
+}
+
+/* Шторка при переходах */
+.a-curtain{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:#09141d;color:#F3F1EB;overflow:hidden;clip-path:inset(100% 0 0 0)}
+.a-curtain:before{content:"";position:absolute;inset:-6%;background:url(topo.svg) center/cover no-repeat;opacity:.08}
+.a-curtain:after{content:"";position:absolute;left:var(--gutter);right:var(--gutter);top:50%;height:1px;background:linear-gradient(90deg,transparent,#dab57f55,transparent)}
+.a-curtain-text{position:relative;z-index:1;display:grid;gap:16px;justify-items:center;text-align:center;padding:0 24px;opacity:0}
+.a-curtain-kicker{font:600 12px/1.6 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#DAB57F}
+.a-curtain-title{font:500 clamp(30px,5.6vw,88px)/1.04 Unbounded,sans-serif;letter-spacing:-.05em;max-width:15ch;text-wrap:balance;background:#09141d;padding:0 .2em}
+.a-curtain-drone{position:absolute;left:0;top:max(24px,calc(50% - 270px));width:clamp(120px,14vw,190px);height:auto;--dg:#8592a4;--body:#ECE6DA;--prop:#DAB57F;filter:drop-shadow(0 24px 20px #000a);z-index:2}
+.a-curtain-coord{position:absolute;bottom:28px;left:0;right:0;text-align:center;font:600 11px Manrope,sans-serif;letter-spacing:.14em;color:#ffffff66}
+.kz-arrive .a-curtain{display:flex;clip-path:inset(0)}
+.kz-arrive .a-curtain-drone{opacity:0}
+
+/* ---------- Появление при прокрутке (только если включён js-anim) ---------- */
+.js-anim .a-rv,.js-anim .a-st>*{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s),border-color .3s,box-shadow .3s,background-color .3s,color .3s}
+.js-anim .a-st.from-r>*{transform:translateX(80px)}
+.js-anim .a-rv.in,.js-anim .a-st>.in{opacity:1;transform:none}
+.a-instant,.a-instant *{transition:none!important}
+
+/* Заголовки: слова выезжают снизу по очереди */
+.js-anim .a-words:not(.a-split){visibility:hidden}
+.a-w{display:inline-block;vertical-align:top;overflow:hidden;padding:.12em .03em .14em;margin:-.12em -.03em -.14em}
+.a-w>span{display:inline-block}
+.js-anim .a-words .a-w>span{transform:translateY(118%) rotate(4deg);transform-origin:0 100%;transition:transform 1.05s var(--ease) calc(var(--d,0s) + var(--i,0)*60ms)}
+.js-anim .a-words.in .a-w>span{transform:none}
+
+/* Крестики-метки и линии */
+.js-anim .a-rv .fix,.js-anim .eyebrow.a-rv:before{transform:rotate(-135deg) scale(.2);transition:transform 1.1s var(--ease) calc(var(--d,0s) + .2s)}
+.js-anim .a-rv.in .fix,.js-anim .eyebrow.a-rv.in:before{transform:none}
+.js-anim .cover .edge.a-rv:before{transform:scaleX(0);transform-origin:left;transition:transform 1.8s var(--ease) calc(var(--d,0s) + .3s)}
+.js-anim .cover .edge.a-rv.in:before{transform:none}
+.a-sweep{position:relative}
+.js-anim .a-sweep::after{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,var(--hud),#f5e6c8 70%,transparent);transform:scaleX(0);transform-origin:left;opacity:0;pointer-events:none}
+.js-anim .a-sweep.in::after{animation:sweep 1.7s var(--ease) var(--d,0s) both}
+@keyframes sweep{0%{transform:scaleX(0);opacity:1}55%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+
+/* Первый экран: фото медленно приближается */
+.js-anim .a-hero>img{transform:scale(1.16);transition:transform 3s cubic-bezier(.16,.84,.24,1)}
+.js-anim .a-hero.in>img{transform:scale(1.04)}
+
+/* Картинка «О школе»: открывается шторкой */
+.js-anim .a-mask img{clip-path:inset(0 0 100% 0);transform:scale(1.18);transition:clip-path 1.4s var(--ease-io) .15s,transform 2s var(--ease) .15s}
+.js-anim .a-mask.in img{clip-path:inset(0);transform:none}
+.js-anim .a-mask figcaption,.js-anim .a-mask .micro{opacity:0;transition:opacity .8s 1s}
+.js-anim .a-mask.in figcaption,.js-anim .a-mask.in .micro{opacity:1}
+
+/* Сертификат: разворачивается из перспективы */
+.js-anim .a-tilt{opacity:0;transform:perspective(1300px) rotateX(16deg) rotateY(-18deg) translateY(60px) scale(.93);transition:opacity 1s var(--ease),transform 1.4s var(--ease),box-shadow .4s}
+.js-anim .a-tilt.in{opacity:1;transform:none}
+.a-tilt.tilting{transition:transform .18s linear,box-shadow .4s!important}
+
+/* Нагрузка по модулям: полосы растут */
+.js-anim .a-meter b{clip-path:inset(0 100% 0 0);transition:clip-path 1s var(--ease) calc(.3s + var(--k,0)*90ms)}
+.js-anim .a-meter.in b{clip-path:inset(0)}
+.a-meter b:nth-child(2){--k:1}.a-meter b:nth-child(3){--k:2}.a-meter b:nth-child(4){--k:3}.a-meter b:nth-child(5){--k:4}.a-meter b:nth-child(6){--k:5}.a-meter b:nth-child(7){--k:6}.a-meter b:nth-child(8){--k:7}
+
+/* Этапы обучения: линия прорисовывается, ромбик появляется */
+.js-anim .timeline>div{border-top-color:transparent;background:linear-gradient(var(--hud),var(--hud)) left top/0 1px no-repeat,linear-gradient(var(--soft),var(--soft)) left top/100% 1px no-repeat}
+.js-anim .timeline>div.in{background-size:100% 1px,100% 1px;transition:opacity .8s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s),background-size 1.2s var(--ease) calc(var(--d,0s) + .2s)}
+.js-anim .timeline>div:after{transform:rotate(45deg) scale(0);transition:transform .6s cubic-bezier(.3,1.7,.5,1) calc(var(--d,0s) + .35s)}
+.js-anim .timeline>div.in:after{transform:rotate(45deg) scale(1)}
+@media(max-width:980px){
+ .js-anim .timeline>div{border-left-color:transparent;background:linear-gradient(var(--hud),var(--hud)) left top/1px 0 no-repeat,linear-gradient(var(--soft),var(--soft)) left top/1px 100% no-repeat}
+ .js-anim .timeline>div.in{background-size:1px 100%,1px 100%}
+}
+
+/* Схема «Устройство дрона»: выноски рисуются */
+.js-anim .a-draw path{stroke-dasharray:140;stroke-dashoffset:140;transition:stroke-dashoffset 1.2s var(--ease) .5s}
+.js-anim .a-draw text{opacity:0;transition:opacity .6s 1.1s}
+.js-anim .in .a-draw path{stroke-dashoffset:0}
+.js-anim .in .a-draw text{opacity:1}
+
+/* Раскрывающиеся блоки (модули, вопросы, новости) — плавная высота задаётся в ui.js */
+details.anim{overflow:hidden}
+.mod .h:after,.faq summary::after{transition:transform .35s var(--ease)}
+.lesson[open] .mod .h:after,.faq details[open] summary::after{transform:rotate(180deg)}
+
+/* Дроны покачиваются */
+@media(prefers-reduced-motion:no-preference){
+ .art svg{animation:hoverFly 6s ease-in-out infinite}
+ .art svg{animation-delay:calc(var(--n,0) * -1.4s)}
+ @keyframes hoverFly{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(-1.4deg)}}
+ .fab a{animation:fabIn .7s var(--ease) 1.4s both}
+ .fab a+a{animation-delay:1.55s}
+ @keyframes fabIn{from{opacity:0;transform:translateY(20px) scale(.6)}}
+}
+@media(prefers-reduced-motion:reduce){
+ .a-curtain{display:none!important}
+}

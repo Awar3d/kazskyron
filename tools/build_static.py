@@ -24,7 +24,7 @@ BLOBS = {
 
 def values():
     v = {"accent": ACCENT}
-    for i in range(6):  # FAQ: открыт первый вопрос
+    for i in range(8):  # FAQ: открыт первый вопрос
         v[f"f{i}"] = "true" if i == 0 else "false"
         v[f"r{i}"] = "45" if i == 0 else "0"
     for n in ("Wa", "Tg", "Call"):  # способ связи: выбран WhatsApp
@@ -66,6 +66,7 @@ def build(inline: bool) -> str:
             "{document.documentElement.classList.add('js-anim');"
             "setTimeout(function(){if(!window.__animReady)document.documentElement.classList.remove('js-anim')},3000)}</script>\n"
             '<script src="assets/anim.js" defer></script>\n'
+            '<script src="assets/form.js" defer></script>\n'
         ) + helmet
     src = src.replace("</head>", helmet + "</head>")
     for blob_id, (mime, rel) in BLOBS.items():

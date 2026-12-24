@@ -231,3 +231,8 @@ details.anim{overflow:hidden}
 .inner>.band:first-child:before{content:"";position:absolute;inset:0;z-index:-1;background:url(topo.svg) center right/cover no-repeat;opacity:.065;pointer-events:none}
 .contactGrid:before{display:none}
 .inner>.band:first-child,.atlas{padding-top:clamp(28px,3.6vw,64px)}
+
+/* Документы: ссылки на законы */
+.docs p[data-i18n]{display:grid;gap:10px}
+.docs p a{color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--hud) 60%,transparent);text-underline-offset:4px}
+.docs p a:hover{color:var(--hud)}

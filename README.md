@@ -2,7 +2,7 @@
 
 Сайт школы операторов дронов (БАС) KAZSKYRON: главная и страницы «Курс БАС 1», «О школе», «Новости», «Галерея», «Контакты». Сайт статичный, с версией для телефона и анимациями. Языки: русский, казахский, английский.
 
-- **Сайт (GitHub Pages):** https://sofiasoftdev.github.io/kazskyron/
+- **Сайт:** https://kazskyron.com
 - **Интерактивный макет (claude.ai):** https://claude.ai/artifact/NApzYKQWEgoRw1hst2yZnV
 - **Figma (первая, светлая версия):** https://www.figma.com/design/Owik5CYOxjABdpQQLwbVLA
 
@@ -33,7 +33,8 @@
 
 | Путь | Что это |
 |---|---|
-| `index.html`, `kurs.html`, `o-shkole.html`, `novosti.html`, `galereya.html`, `kontakty.html`, `kz/`, `en/` | Готовые страницы; их показывает GitHub Pages. Не править — собираются |
+| `index.html`, `kurs.html`, `o-shkole.html`, `novosti.html`, `galereya.html`, `kontakty.html`, `kz/`, `en/` | Готовые страницы; их показывает сайт, адреса без `.html` (`/kurs`, `/kz/kontakty`). Не править — собираются |
+| `sitemap.xml`, `robots.txt` | Для поисковиков, тоже собираются |
 | `design/v2/pages/*.html` | Середина каждой страницы — править здесь |
 | `design/v2/partials/` | Шапка, подвал, значки и рисунки дронов, модули, новости, вопросы — общие для страниц |
 | `design/v2/i18n/` | Переводы на казахский и английский |
@@ -62,4 +63,3 @@ python3 tools/build_site.py
 - данные для колонки «Практика» в сравнении форматов, если этот формат будет
 - права на фото к новостям 2 и 3 — похоже, взяты из статей
 
-Домен в подвале указан как `kazskyron.com` — уточнить у клиента.

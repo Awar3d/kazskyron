@@ -244,3 +244,8 @@ footer .credit{font-size:12px;margin-top:18px;opacity:.7}
 .docs p[data-i18n]{display:grid;gap:10px}
 .docs p a{color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--hud) 60%,transparent);text-underline-offset:4px}
 .docs p a:hover{color:var(--hud)}
+
+/* Шапка, меню и подвал — темнее страницы, но на пару тонов светлее прежнего #0D1924 */
+:root{--head:#101E2A}
+header,footer{background:var(--head)!important}
+@media(max-width:980px){nav.main{background:radial-gradient(ellipse at 100% 0,#dab57f14,transparent 55%),var(--head)!important}}

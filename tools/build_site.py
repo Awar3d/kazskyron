@@ -62,7 +62,7 @@ HEAD = """<!DOCTYPE html>
 <title>{title}</title>
 <meta name="description" content="{description}">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0D1924">
+<meta name="theme-color" content="#101E2A">
 {alternates}
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/unbounded-500-cyr.woff2" as="font" type="font/woff2" crossorigin>

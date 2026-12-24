@@ -2,7 +2,7 @@
 
 Сайт школы операторов дронов (БАС) KAZSKYRON: главная и страницы «Курс БАС 1», «О школе», «Новости», «Галерея», «Контакты». Сайт статичный, с версией для телефона и анимациями. Языки: русский, казахский, английский.
 
-- **Сайт (GitHub Pages):** https://awar3d.github.io/kazskyron/
+- **Сайт (GitHub Pages):** https://sofiasoftdev.github.io/kazskyron/
 - **Интерактивный макет (claude.ai):** https://claude.ai/artifact/NApzYKQWEgoRw1hst2yZnV
 - **Figma (первая, светлая версия):** https://www.figma.com/design/Owik5CYOxjABdpQQLwbVLA
 

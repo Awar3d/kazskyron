@@ -14,7 +14,7 @@
 Если для какого-то русского текста нет перевода, сборка остановится и покажет его.
 
 Запуск из корня репозитория:
-    python3 tools/build_site.py           # пишет index.html, kurs.html … в корень, kz/ и en/ (их отдаёт GitHub Pages)
+    python3 tools/build_site.py           # пишет index.html, kurs.html … в корень, kz/ и en/ (их отдаёт сервер kazskyron.com)
     python3 tools/build_site.py --boards  # ещё и build/boards/*.dc.html + canvas.json — доски макета на claude.ai
                                           # (статичный вид без скриптов, шрифты и картинки внутри файла)
 """
@@ -36,6 +36,7 @@ HIDDEN = {"galereya.html"}
 
 # (код папки и кнопки, lang у <html>, папка, название языка)
 LANGS = [("ru", "ru", "", "Русский"), ("kz", "kk", "kz/", "Қазақша"), ("en", "en", "en/", "English")]
+SITE = "https://kazskyron.com/"
 I18N = ROOT / "design" / "v2" / "i18n"
 CYR = re.compile("[А-Яа-яЁё]")
 
@@ -61,7 +62,6 @@ HEAD = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{description}">
-<meta name="robots" content="noindex">
 <meta name="theme-color" content="#101E2A">
 {alternates}
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -84,6 +84,21 @@ def versioned(rel: str) -> str:
 
 def part(name: str) -> str:
     return (PARTS / name).read_text(encoding="utf-8").strip("\n")
+
+
+def address(folder: str, page: str) -> str:
+    """Адрес страницы на сайте: без .html, главная — папка языка."""
+    return SITE + folder + ("" if page == "index.html" else page.removesuffix(".html"))
+
+
+def clean_links(html: str) -> str:
+    """Ссылки между страницами без .html: kurs.html#x → kurs#x, index.html → ./"""
+    def link(m):
+        folder, name, anchor = m.group(1), m.group(2), m.group(3) or ""
+        return f'href="{(folder or "./") if name == "index" else folder + name}{anchor}"'
+
+    names = "|".join(re.escape(p.removesuffix(".html")) for p in PAGES)
+    return re.sub(rf'href="((?:\.\./)?(?:kz/|en/)?)({names})\.html(#[^"]*)?"', link, html)
 
 
 def lang_links(page: str, code: str, label: str) -> str:
@@ -146,8 +161,11 @@ def build(page: str, code: str = "ru", missing: "set | None" = None) -> str:
 
     up = "" if code == "ru" else "../"
     lang = next(l for c, l, _f, _n in LANGS if c == code)
+    folder = next(f for c, _l, f, _n in LANGS if c == code)
     alternates = "\n".join(
-        f'<link rel="alternate" hreflang="{l}" href="{up}{f}{page}">' for _c, l, f, _n in LANGS
+        [f'<link rel="canonical" href="{address(folder, page)}">']
+        + [f'<link rel="alternate" hreflang="{l}" href="{address(f, page)}">' for _c, l, f, _n in LANGS]
+        + [f'<link rel="alternate" hreflang="x-default" href="{address("", page)}">']
     )
     head = HEAD.format(
         lang=lang,
@@ -169,7 +187,7 @@ def build(page: str, code: str = "ru", missing: "set | None" = None) -> str:
         html = translate(html, table, missing if missing is not None else set())
         html = re.sub(r'\b(src|href)="assets/', rf'\1="{up}assets/', html)
         label = table[label]
-    html = html.replace("{{langs}}", lang_links(page, code, label))
+    html = clean_links(html.replace("{{langs}}", lang_links(page, code, label)))
     assert "{{" not in html, page
     return html
 
@@ -184,6 +202,15 @@ BOARDS = [
     ("kontakty.html", "Kontakty.dc.html", "Контакты", 1590),
 ]
 MIME = {".woff2": "font/woff2", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png"}
+
+
+def sitemap() -> str:
+    urls = [address(f, p) for _c, _l, f, _n in LANGS for p in PAGES if p not in HIDDEN]
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)
+        + "</urlset>\n"
+    )
 
 
 def data_uri(path: Path) -> str:
@@ -232,6 +259,8 @@ if __name__ == "__main__":
                 continue
             (ROOT / folder / page).write_text(build(page, code, missing), encoding="utf-8")
             print(folder + page)
+    (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
     if missing:
         sys.exit("Нет перевода для:\n" + "\n".join(sorted(missing)))
     if "--boards" in sys.argv:

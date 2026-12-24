@@ -13,15 +13,15 @@
     kk: ['ҰАЖ операторлары мектебі', '1-санатты ҰАЖ операторы курсы', 'Мектеп туралы', 'Жаңалықтар', 'Галерея', 'Байланыс'],
     en: ['UAS operator school', 'Category 1 UAS operator course', 'About the school', 'News', 'Gallery', 'Contacts'],
   };
-  const FILES = ['index.html', 'kurs.html', 'o-shkole.html', 'novosti.html', 'galereya.html', 'kontakty.html'];
+  const FILES = ['', 'kurs', 'o-shkole', 'novosti', 'galereya', 'kontakty'];
   const pagesFor = (lang) => {
     const n = NAMES[lang] || NAMES.ru;
-    return Object.fromEntries([['', n[0]], ...FILES.map((f, i) => [f, n[i]])]);
+    return Object.fromEntries(FILES.map((f, i) => [f, n[i]]));
   };
   const PAGES = pagesFor(root.lang);
-  const page = (path) => path.slice(path.lastIndexOf('/') + 1);
+  const page = (path) => path.slice(path.lastIndexOf('/') + 1).replace(/^index\.html$|\.html$/, '');
   const dir = (path) => path.slice(0, path.lastIndexOf('/'));
-  const samePath = (a, b) => dir(a) === dir(b) && page(a).replace('index.html', '') === page(b).replace('index.html', '');
+  const samePath = (a, b) => dir(a) === dir(b) && page(a) === page(b);
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // --- Заголовки: каждое слово в своей «прорези» ---

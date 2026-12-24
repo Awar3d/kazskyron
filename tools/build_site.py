@@ -30,6 +30,9 @@ PAGES_DIR = ROOT / "design" / "v2" / "pages"
 PARTS = ROOT / "design" / "v2" / "partials"
 
 PAGES = ["index.html", "kurs.html", "o-shkole.html", "novosti.html", "galereya.html", "kontakty.html"]
+# Скрытые страницы: не собираются, ссылки на них убираются из шапки, подвала и страниц, старые файлы удаляются.
+# Чтобы вернуть страницу, уберите её отсюда и пересоберите сайт.
+HIDDEN = {"galereya.html"}
 
 # (код папки и кнопки, lang у <html>, папка, название языка)
 LANGS = [("ru", "ru", "", "Русский"), ("kz", "kk", "kz/", "Қазақша"), ("en", "en", "en/", "English")]
@@ -158,6 +161,8 @@ def build(page: str, code: str = "ru", missing: "set | None" = None) -> str:
         head_script=HEAD_SCRIPT,
     )
     html = "\n".join([head + part("sprite.html"), header, body, part("footer.html"), "</body>\n</html>\n"])
+    for hidden in HIDDEN:
+        html = re.sub(rf'<a href="{re.escape(hidden)}[^"]*"[^>]*>.*?</a>', "", html)
     label = "Язык сайта"
     if code != "ru":
         table = json.loads((I18N / f"{code}.json").read_text(encoding="utf-8"))
@@ -208,7 +213,9 @@ def board(page: str, height: int) -> str:
 
 def canvas() -> str:
     boards, x = {}, 0
-    for _page, name, label, height in BOARDS:
+    for page, name, label, height in BOARDS:
+        if page in HIDDEN:
+            continue
         boards[name] = {"x": x, "y": 0, "w": 1440, "h": height, "title": f"{label} — десктоп", "expand": "fill", "is_interactive": True}
         x += 1680
     return json.dumps({"v": 3, "createdOnFiles": {"v": 1, "at": "2026-12-22T09:00:00Z"}, "title": "Kazskyron — дизайн сайта",
@@ -220,6 +227,9 @@ if __name__ == "__main__":
     for code, _lang, folder, _name in LANGS:
         (ROOT / folder).mkdir(exist_ok=True)
         for page in PAGES:
+            if page in HIDDEN:
+                (ROOT / folder / page).unlink(missing_ok=True)
+                continue
             (ROOT / folder / page).write_text(build(page, code, missing), encoding="utf-8")
             print(folder + page)
     if missing:
@@ -228,6 +238,8 @@ if __name__ == "__main__":
         out = ROOT / "build" / "boards"
         out.mkdir(parents=True, exist_ok=True)
         for page, name, _label, height in BOARDS:
+            if page in HIDDEN:
+                continue
             (out / name).write_text(board(page, height), encoding="utf-8")
             print(out.relative_to(ROOT) / name)
         (out / "canvas.json").write_text(canvas(), encoding="utf-8")

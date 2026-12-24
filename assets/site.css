@@ -481,9 +481,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:500 clamp(16px,1.25vw,1
 .atlas:before,.contactGrid:before{content:"";background:url(topo.svg) center right/cover no-repeat;opacity:.065;pointer-events:none}
 .story{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 1.6vw;align-items:start;max-width:1650px;margin:auto}
 .story>div{grid-column:1/6;grid-row:1;position:relative;z-index:1}
-.story>figure{grid-column:6/-1;grid-row:1;margin:8vw 0 0}
+.story>figure{grid-column:6/-1;grid-row:1;margin:0}
 .story img{display:block;width:100%;aspect-ratio:1.52;object-fit:cover;object-position:60% 50%}
-.story h1,.story h2{font-size:clamp(44px,6.1vw,112px);width:max-content;margin-bottom:50px;text-shadow:0 2px 25px #0d192429}
+.story h1,.story h2{font-size:clamp(38px,4.6vw,88px);width:auto;margin-bottom:50px;text-shadow:0 2px 25px #0d192429}
 .story p{max-width:37ch;color:var(--mut);margin:0 10% 24px 0}
 .story p:first-of-type{font-size:clamp(18px,1.65vw,28px);line-height:1.5;color:var(--ink)}
 .atlas figcaption{padding-top:16px;font-size:11px;justify-content:space-between}

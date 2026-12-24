@@ -226,11 +226,17 @@ details.anim{overflow:hidden}
 .news details .src{margin-top:14px;font-size:14px}
 .news details .src a{color:var(--hud);text-decoration:underline;text-underline-offset:3px}
 
-/* Верх внутренних страниц: одинаковый фон с картой и меньший отступ сверху */
-.inner>.band:first-child,.atlas{position:relative;isolation:isolate;overflow:hidden}
-.inner>.band:first-child:before{content:"";position:absolute;inset:0;z-index:-1;background:url(topo.svg) center right/cover no-repeat;opacity:.065;pointer-events:none}
-.contactGrid:before{display:none}
+/* Верх внутренних страниц: меньший отступ сверху */
 .inner>.band:first-child,.atlas{padding-top:clamp(28px,3.6vw,64px)}
+
+/* Рельеф карты везде: на фоне страницы (прозрачные блоки, подвал) и на каждом цветном блоке.
+   topo-tile.svg — бесшовная плитка (tools/make_topo_tile.py). */
+:root{--topo:clamp(1600px,200vw,2800px)}
+body,main>.band.alt,main>.flight,main>.atlas,main>.endcap,.inner>.band:first-child{background-image:url(topo-tile.svg)!important;background-size:var(--topo) auto!important;background-repeat:repeat!important;background-position:30% 0!important}
+main>:nth-child(even){background-position:70% 40%!important}
+.atlas:before,.contactGrid:before{content:none!important}
+/* Подвал в цвет шапки */
+footer{background-color:transparent!important;border-top:1px solid var(--line)}
 
 /* Документы: ссылки на законы */
 .docs p[data-i18n]{display:grid;gap:10px}

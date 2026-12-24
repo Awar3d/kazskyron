@@ -131,11 +131,9 @@
  "Как проходят занятия?": "How are classes held?",
  "Онлайн в Zoom или Google Meet, в группе до 16 человек, 20 часов за 7 дней.": "Online in Zoom or Google Meet, up to 16 people per group, 20 hours over 7 days.",
  "Сколько стоит курс?": "How much does the course cost?",
- "30 000 ₸. Пересдача с третьей попытки 2 990 ₸.": "30 000 ₸. A retake from the third attempt costs 2 990 ₸.",
  "Как оплатить?": "How do I pay?",
  "Через Kaspi или на платформе Avtomektep через Kaspi или Freedom.": "Via Kaspi, or on the Avtomektep platform via Kaspi or Freedom.",
  "Что если не сдам тест?": "What if I fail the test?",
- "Есть две бесплатные попытки. Следующая — через 24 часа, с третьей попытки 2 990 ₸.": "You have two free attempts. The next one is after 24 hours; from the third attempt it's 2 990 ₸.",
  "Какой документ я получу?": "What document will I get?",
  "Электронный сертификат об успешном прохождении теоретического обучения.": "An electronic certificate of successful completion of theoretical training.",
  "Это сертификат оператора ААК?": "Is this the AAK operator certificate?",
@@ -205,9 +203,7 @@
  "Стоимость курса": "Course price",
  "Оплата через Kaspi. На платформе Avtomektep можно оплатить сразу через Kaspi или Freedom.": "Pay via Kaspi. On the Avtomektep platform you can pay directly via Kaspi or Freedom.",
  "Пересдача итогового теста": "Final test retakes",
- "Две попытки бесплатно.": "Two attempts are free.",
  "Следующая попытка — не раньше чем через 24 часа.": "The next attempt is no sooner than 24 hours later.",
- "С третьей попытки — 2 990 ₸ за попытку.": "From the third attempt: 2 990 ₸ per attempt.",
  "Если связь оборвалась, тест можно продолжить с того же места.": "If the connection drops, you can continue the test where you left off.",
  "Как получить сертификат оператора в ААК": "How to get an operator certificate from the AAK",
  "Сертификат оператора БАС выдаёт Авиационная администрация Казахстана. Наш курс закрывает теоретическую подготовку.": "The UAS operator certificate is issued by the Aviation Administration of Kazakhstan (AAK). Our course covers the theoretical training.",
@@ -314,5 +310,9 @@
  "Предложено также модернизировать подготовку операторов: расширить обучение в профильных учебных центрах, вузах и колледжах и учитывать разницу между личным и коммерческим использованием дронов. Кроме того, планируется единая цифровая инфраструктура отрасли и система управления беспилотным воздушным движением (UTM).": "It was also proposed to modernise operator training: expand training at specialised centres, universities and colleges, and take into account the difference between personal and commercial drone use. A unified digital infrastructure for the industry and an unmanned traffic management system (UTM) are also planned.",
  "Министерству поручено доработать предложения вместе с госорганами и внести согласованную позицию в Аппарат Правительства.": "The ministry was instructed to refine the proposals together with government agencies and submit an agreed position to the Government Office.",
  "#laws": "<a href=\"https://adilet.zan.kz/eng/docs/Z100000339_\" target=\"_blank\" rel=\"noopener\">“On Use of Air Space of the Republic of Kazakhstan and Aviation Activity”</a><a href=\"https://adilet.zan.kz/rus/docs/V2000022031\" target=\"_blank\" rel=\"noopener\">“Rules for the Use of Unmanned Aircraft Systems in the Airspace of the Republic of Kazakhstan” (in Russian)</a>",
- "Законодательство": "Legislation"
+ "Законодательство": "Legislation",
+ "Первая попытка бесплатно.": "The first attempt is free.",
+ "Каждая следующая попытка — 2 990 ₸.": "Each further attempt: 2 990 ₸.",
+ "30 000 ₸. Первая попытка теста бесплатно, каждая следующая — 2 990 ₸.": "30 000 ₸. The first test attempt is free; each further attempt is 2 990 ₸.",
+ "Есть одна бесплатная попытка. Следующая — через 24 часа, за 2 990 ₸.": "You have one free attempt. The next one is after 24 hours and costs 2 990 ₸."
 }

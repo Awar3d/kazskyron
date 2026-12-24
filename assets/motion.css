@@ -229,11 +229,12 @@ details.anim{overflow:hidden}
 /* Верх внутренних страниц: меньший отступ сверху */
 .inner>.band:first-child,.atlas{padding-top:clamp(28px,3.6vw,64px)}
 
-/* Рельеф карты везде, кроме шапки и подвала: на фоне страницы (прозрачные блоки) и на каждом цветном блоке.
+/* Один цвет фона на всей странице, без чередования светлых и тёмных блоков,
+   и сплошной рельеф карты под всеми блоками (шапка и подвал — свои).
    topo-tile.svg — бесшовная плитка (tools/make_topo_tile.py). */
 :root{--topo:clamp(1600px,200vw,2800px)}
-body,main>.band.alt,main>.flight,main>.atlas,main>.endcap,.inner>.band:first-child{background-image:url(topo-tile.svg)!important;background-size:var(--topo) auto!important;background-repeat:repeat!important;background-position:30% 0!important}
-main>:nth-child(even){background-position:70% 40%!important}
+body{background-color:var(--bg2)!important;background-image:url(topo-tile.svg)!important;background-size:var(--topo) auto!important;background-repeat:repeat!important;background-position:30% 0!important}
+main>*{background-color:transparent!important;background-image:none!important}
 .atlas:before,.contactGrid:before{content:none!important}
 /* Подвал в цвет шапки */
 footer{background:var(--bg)!important;border-top:1px solid var(--line)}
